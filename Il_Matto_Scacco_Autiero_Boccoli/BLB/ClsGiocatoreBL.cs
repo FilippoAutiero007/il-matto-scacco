@@ -1,0 +1,34 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Il_Matto_Scacco_Autiero_Boccoli
+{
+    static class ClsGiocatoreBL
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="PosizioneDiPartenza">Casella da dove la mossa parte</param>
+        /// <param name="PosizioneDiArrivo">Casella di destinazione della mossa</param>
+        /// <param name="Giocatore">Il giocatore che esegue tale mossa</param>
+        /// <param name="Scacchiera">La schhiera dove la mossa viene fatta</param>
+        static public void Mossa(ClsCasellaDL PosizioneDiPartenza, ClsCasellaDL PosizioneDiArrivo, ClsGiocatoreDL Giocatore, ClsScacchieraDL Scacchiera)
+        {
+            ClsPezzoDL PezzoDaMuovere = PosizioneDiPartenza.PezzoOspitato; //Scopro il pezzo che il giocatore vuole muovere dalla casella di partenza
+            if(Program.MossaPossibile())
+            {
+                Program.EseguiMossa(PosizioneDiPartenza, PosizioneDiArrivo, Giocatore, Scacchiera);
+            }
+            else
+            {
+                throw new Exception("Regole"); 
+                throw new Exception("Casella murata");
+
+                throw new Exception("Trappola");
+            }
+        }
+    }
+}
