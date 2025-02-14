@@ -10,21 +10,23 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
     {
         #region Metodi
 
-        private static bool MossaDelPedonePossibile(ClsPedoneDL PedoneDaMuovere, ClsCasellaDL NuovaPosizione, ClsScacchieraDL Scacchiera)
+        private static bool MossaDelPedonePossibile(ClsPedoneDL PedoneDaMuovere, ClsCasellaDL Posizione, ClsCasellaDL NuovaPosizione, ClsScacchieraDL Scacchiera)
         {
-            
-            //Se il pedone è binco si può muovere solo in sù 
-            //Se il pedone è nero si uò muovere solo in giù
-            if (PedoneDaMuovere.Colore == Program.eColore.Bianco)
-            {
-                if (MossaDelPeoneBiancoPossibile(PedoneDaMuovere, NuovaPosizione, Scacchiera))
-                    return true;
-            }
-            //else if (MossaDelPeoneNeroPossibile(PedoneDaMuovere, NuovaPosizione))
-                return true;
+            int Colonna = Posizione.Colonna;
+            int NuovaColonna = NuovaPosizione.Colonna;
+            int Riga = Posizione.Riga;
+            int NuovaRiga = NuovaPosizione.Riga;
 
-            //Qualsiasi altro caso è false
-            return false;
+            //In base al colore del pedone il suo spostamento sarà verso l'alto o il basso
+            int Spostameto = PedoneDaMuovere.Colore == Program.eColore.Bianco ? 1 : -1;
+
+            if(Colonna == NuovaColonna) //Il pedone si sta spostando orizzontalmente
+            {
+                if(Scacchiera.Scacchiera[NuovaRiga, NuovaColonna].PezzoOspitato == null) //Se la casella di destinazione è libera
+                {
+                    return true;
+                }        
+            }
         }
         
         private static bool MossaDelPeoneBiancoPossibile(ClsPedoneDL PedoneDaMuovere, ClsCasellaDL NuovaPosizione, ClsScacchieraDL Scacchiera)
@@ -48,7 +50,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                 else
                     return false;
 
-                if (PedoneDaMuovere.Posizione.Riga == 2)
+                if (!PedoneDaMuovere.MossaLungaFatta)
                 {
                     if (Riga + 2 <= 7)
                         if (NuovaRiga == PedoneDaMuovere.Posizione.Riga + 2)

@@ -6,11 +6,10 @@ using System.Threading.Tasks;
 
 namespace Il_Matto_Scacco_Autiero_Boccoli
 {
-    class ClsTorreDL:ClsPezzoDL
+    class ClsTorreDL : ClsPezzoDL
     {
-        public ClsTorreDL(ClsCasellaDL Posizione, bool InGioco, Program.eColore Colore) : base(Posizione, InGioco, Colore)
+        public ClsTorreDL(ClsCasellaDL Posizione, bool InGioco, Program.eColore Colore) : base(InGioco, Colore)
         {
-            this.Posizione = Posizione;
             this.InGioco = InGioco;
             this.Colore = Colore;
         } 

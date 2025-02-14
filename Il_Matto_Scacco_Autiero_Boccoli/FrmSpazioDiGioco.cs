@@ -100,7 +100,6 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 
                 try
                 {
-                    
                     ClsGiocatoreBL.Mossa(PosizioneIniziale, PosizioneFinale, Partita.Giocatore1, Partita.Scacchiera);
                 }
                 catch (Exception ex)
@@ -119,10 +118,10 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                 {
                     pannelloSottoMouse = pannello;
                     string NomeCasella = pannelloSottoMouse.Name.Substring(7, 2);
-                    return Program.TrovaCasellaDaNome(NomeCasella);
-                    
+                    return Program.TrovaCasellaDaNome(NomeCasella, Partita.Scacchiera);
                 }
             }
+            return null;
         }
         #endregion
 

@@ -8,9 +8,8 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 {
     class ClsGuardianoDeltempoDL : ClsPezzoDL
     {
-        public ClsGuardianoDeltempoDL(ClsCasellaDL Posizione, bool InGioco, Program.eColore Colore) : base(Posizione, InGioco, Colore)
+        public ClsGuardianoDeltempoDL(bool InGioco, Program.eColore Colore) : base(InGioco, Colore)
         {
-            this.Posizione = Posizione;
             this.InGioco = InGioco;
             this.Colore = Colore;
         } 

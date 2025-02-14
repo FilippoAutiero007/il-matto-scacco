@@ -17,8 +17,34 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         /// <param name="Scacchiera">La schhiera dove la mossa viene fatta</param>
         static public void Mossa(ClsCasellaDL PosizioneDiPartenza, ClsCasellaDL PosizioneDiArrivo, ClsGiocatoreDL Giocatore, ClsScacchieraDL Scacchiera)
         {
-            ClsPezzoDL PezzoDaMuovere = PosizioneDiPartenza.PezzoOspitato; //Scopro il pezzo che il giocatore vuole muovere dalla casella di partenza
-            if(Program.MossaPossibile())
+            ClsPezzoDL PezzoDaMuovere = PosizioneDiPartenza.PezzoOspitato;
+            bool MossaPossibile = false;
+            if(PezzoDaMuovere is ClsPedoneDL)
+            {
+
+            }
+            else if(PezzoDaMuovere is ClsCavalloDL)
+            {
+
+            }
+            else if (PezzoDaMuovere is ClsAlfiereDL)
+            {
+
+            }
+            else if (PezzoDaMuovere is ClsTorreDL)
+            {
+
+            }
+            else if (PezzoDaMuovere is ClsReginaDL)
+            {
+
+            }
+            else if(PezzoDaMuovere is ClsReDL)
+            {
+
+            }
+
+            if(MossaPossibile)
             {
                 Program.EseguiMossa(PosizioneDiPartenza, PosizioneDiArrivo, Giocatore, Scacchiera);
             }
@@ -26,7 +52,6 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             {
                 throw new Exception("Regole"); 
                 throw new Exception("Casella murata");
-
                 throw new Exception("Trappola");
             }
         }
