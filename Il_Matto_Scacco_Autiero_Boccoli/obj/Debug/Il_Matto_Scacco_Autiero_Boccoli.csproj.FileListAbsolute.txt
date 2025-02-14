@@ -44,3 +44,19 @@ C:\Users\Computer\Desktop\Visual Studio\Il_Matto_Scacco_Autiero_Boccoli\Il_Matto
 C:\Users\Computer\Desktop\Visual Studio\Il_Matto_Scacco_Autiero_Boccoli\Il_Matto_Scacco_Autiero_Boccoli\obj\Debug\Il_Matto_Scacco_Autiero_Boccoli.csproj.CoreCompileInputs.cache
 C:\Users\Computer\Desktop\Visual Studio\Il_Matto_Scacco_Autiero_Boccoli\Il_Matto_Scacco_Autiero_Boccoli\obj\Debug\Il_Matto_Scacco_Autiero_Boccoli.exe
 C:\Users\Computer\Desktop\Visual Studio\Il_Matto_Scacco_Autiero_Boccoli\Il_Matto_Scacco_Autiero_Boccoli\obj\Debug\Il_Matto_Scacco_Autiero_Boccoli.pdb
+C:\Users\pippo\OneDrive\Desktop\GitScaccoMatto\il-matto-scacco\Il_Matto_Scacco_Autiero_Boccoli\obj\Debug\Il_Matto_Scacco_Autiero_Boccoli.csprojAssemblyReference.cache
+C:\Users\pippo\OneDrive\Desktop\GitScaccoMatto\il-matto-scacco\Il_Matto_Scacco_Autiero_Boccoli\obj\Debug\Il_Matto_Scacco_Autiero_Boccoli.FrmArmadietto.resources
+C:\Users\pippo\OneDrive\Desktop\GitScaccoMatto\il-matto-scacco\Il_Matto_Scacco_Autiero_Boccoli\obj\Debug\Il_Matto_Scacco_Autiero_Boccoli.FrmClassifica.resources
+C:\Users\pippo\OneDrive\Desktop\GitScaccoMatto\il-matto-scacco\Il_Matto_Scacco_Autiero_Boccoli\obj\Debug\Il_Matto_Scacco_Autiero_Boccoli.FrmImpostazioni.resources
+C:\Users\pippo\OneDrive\Desktop\GitScaccoMatto\il-matto-scacco\Il_Matto_Scacco_Autiero_Boccoli\obj\Debug\Il_Matto_Scacco_Autiero_Boccoli.FrmInserisciNomi.resources
+C:\Users\pippo\OneDrive\Desktop\GitScaccoMatto\il-matto-scacco\Il_Matto_Scacco_Autiero_Boccoli\obj\Debug\Il_Matto_Scacco_Autiero_Boccoli.FrmMenu.resources
+C:\Users\pippo\OneDrive\Desktop\GitScaccoMatto\il-matto-scacco\Il_Matto_Scacco_Autiero_Boccoli\obj\Debug\Il_Matto_Scacco_Autiero_Boccoli.FrmModalitaDiGioco.resources
+C:\Users\pippo\OneDrive\Desktop\GitScaccoMatto\il-matto-scacco\Il_Matto_Scacco_Autiero_Boccoli\obj\Debug\Il_Matto_Scacco_Autiero_Boccoli.FrmPromozione.resources
+C:\Users\pippo\OneDrive\Desktop\GitScaccoMatto\il-matto-scacco\Il_Matto_Scacco_Autiero_Boccoli\obj\Debug\Il_Matto_Scacco_Autiero_Boccoli.FrmSpazioDiGioco.resources
+C:\Users\pippo\OneDrive\Desktop\GitScaccoMatto\il-matto-scacco\Il_Matto_Scacco_Autiero_Boccoli\obj\Debug\Il_Matto_Scacco_Autiero_Boccoli.FrmTutorial.resources
+C:\Users\pippo\OneDrive\Desktop\GitScaccoMatto\il-matto-scacco\Il_Matto_Scacco_Autiero_Boccoli\obj\Debug\Il_Matto_Scacco_Autiero_Boccoli.FrmVittoria.resources
+C:\Users\pippo\OneDrive\Desktop\GitScaccoMatto\il-matto-scacco\Il_Matto_Scacco_Autiero_Boccoli\obj\Debug\Il_Matto_Scacco_Autiero_Boccoli.Properties.Resources.resources
+C:\Users\pippo\OneDrive\Desktop\GitScaccoMatto\il-matto-scacco\Il_Matto_Scacco_Autiero_Boccoli\obj\Debug\Il_Matto_Scacco_Autiero_Boccoli.csproj.GenerateResource.cache
+C:\Users\pippo\OneDrive\Desktop\GitScaccoMatto\il-matto-scacco\Il_Matto_Scacco_Autiero_Boccoli\obj\Debug\Il_Matto_Scacco_Autiero_Boccoli.csproj.CoreCompileInputs.cache
+C:\Users\pippo\OneDrive\Desktop\GitScaccoMatto\il-matto-scacco\Il_Matto_Scacco_Autiero_Boccoli\obj\Debug\Il_Matto_Scacco_Autiero_Boccoli.exe
+C:\Users\pippo\OneDrive\Desktop\GitScaccoMatto\il-matto-scacco\Il_Matto_Scacco_Autiero_Boccoli\obj\Debug\Il_Matto_Scacco_Autiero_Boccoli.pdb
