@@ -63,8 +63,8 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             char _LetteraColonna = 'H'; 
             int DimensioneX = Scacchiera.DimensioneX;
             int DimensioneY = Scacchiera.DimensioneY;
-            bool _AlternanzaColonna = false;
-            bool _AlternanzaRiga = true;
+                bool _AlternanzaColonna = false;
+                bool _AlternanzaRiga = true;
 
             for (int i = DimensioneX - 1; i >= 0; i--) 
             {
