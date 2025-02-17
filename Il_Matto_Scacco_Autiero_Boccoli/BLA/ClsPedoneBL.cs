@@ -22,10 +22,12 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 
             if(Colonna == NuovaColonna) //Il pedone si sta spostando orizzontalmente
             {
-                if(Scacchiera.Scacchiera[NuovaRiga, NuovaColonna].PezzoOspitato == null) //Se la casella di destinazione è libera
+                //Se la casella di destinazione è libera e la casella nel mezzo
+                if (Scacchiera.Scacchiera[NuovaRiga, NuovaColonna].PezzoOspitato == null && 
+                    Scacchiera.Scacchiera[NuovaRiga + Spostameto,NuovaColonna] != null) 
                 {
                     return true;
-                }        
+                }
             }
         }
         
