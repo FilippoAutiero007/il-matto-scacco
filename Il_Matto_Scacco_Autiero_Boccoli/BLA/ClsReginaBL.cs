@@ -43,8 +43,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                         return true;
 
                     Program.TrovaPosizioniInArray(Colonna + Convert.ToString(Riga), out int RigaArray, out int ColonnaArray);
-                    if (RigaArray >= 0 && RigaArray < Scacchiera.GetLength(0) && ColonnaArray >= 0 &&
- ColonnaArray < Scacchiera.GetLength(1))
+                    if (RigaArray >= 0 && RigaArray < Scacchiera.GetLength(0) && ColonnaArray >= 0 && ColonnaArray < Scacchiera.GetLength(1))
                     {
                         if (Scacchiera[RigaArray, ColonnaArray, 1] != null)
                             return false;
