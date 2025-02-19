@@ -15,38 +15,24 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             int NuovaColonna = NuovaPosizione.Colonna;
             int Riga = Posizione.Riga;
             int NuovaRiga = NuovaPosizione.Riga;
-
+            string PosizionePuntata = string.Empty;
 
             if (Colonna == NuovaColonna || Riga == NuovaRiga)
                 return false;
             else
             {
-                if (Colonna > NuovaColonna)
-                   Program.e SommaPerColonna = -1;
-                else
-                    SommaPerColonna = 1;
+                Program.eTraiettoria _traiettoria = Program.TrovaTraiettoria(Posizione.Posizione, NuovaPosizione.Posizione);
+                Program.RestituisciCombinazioniTraiettoria(_traiettoria, out int SommaRiga, out int SommaColonna); 
 
-                if (Riga > NuovaRiga)
-                    SommaPerRiga = -1;
-                else
-                    SommaPerRiga = 1;
-
-                while (Program.DentroLaScacchiera(Colonna + Convert.ToString(Riga), false))
+                while (PosizionePuntata!= NuovaPosizione.Posizione)
                 {
-                    Riga += SommaPerRiga;
-                   
-
-                    if (Colonna + Convert.ToString(Riga) == NuovaPosizioneAlfiere)
-                        return true;
-
-                    Program.TrovaPosizioniInArray(Colonna + Convert.ToString(Riga), out int RigaArray, out int ColonnaArray);
-                    if (RigaArray >= 0 && RigaArray < Scacchiera.GetLength(0) && ColonnaArray >= 0 && ColonnaArray < Scacchiera.GetLength(1))
-                    {
-                        if (Scacchiera[RigaArray, ColonnaArray, 1] != null)
-                            return false;
-                    }
+                    Riga += SommaRiga;
+                    Colonna += SommaColonna;
+                    if (!Program.DentroLaScacchiera(Riga, Colonna))
+                        return false;
+                    PosizionePuntata = Scacchiera.Scacchiera[Riga,Colonna].Posizione;
                 }
-                return false;
+                return true;
             }
         }
 
