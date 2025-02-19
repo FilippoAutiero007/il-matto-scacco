@@ -25,6 +25,58 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             Bianco,
             Nero
         }
+
+        public enum eTraiettoria
+        {
+            Alto,
+            AltoDestra,
+            Destra,
+            BassoDestra,
+            Basso,
+            BassoSinistra,
+            Sinistra,
+            AltoSinistra
+        }
+
+        internal static void RestituisciCombinazioniTraiettoria(eTraiettoria Traiettoria, out int SommaRiga, out int SommaColonna)
+        {
+            SommaRiga = 0;
+            SommaColonna = 0;
+
+            switch (Traiettoria)
+            {
+                case eTraiettoria.Alto:
+                    SommaRiga = 1;
+                    break;
+                case eTraiettoria.AltoDestra:
+                    SommaRiga = 1;
+                    SommaColonna = 1;
+                    break;
+                case eTraiettoria.Destra:
+                    SommaColonna = 1;
+                    break;
+                case eTraiettoria.BassoDestra:
+                    SommaColonna = 1;
+                    SommaRiga = -1;
+                    break;
+                case eTraiettoria.Basso:
+                    SommaRiga = -1;
+                    break;
+                case eTraiettoria.BassoSinistra:
+                    SommaRiga = -1;
+                    SommaColonna = -1;
+                    break;
+                case eTraiettoria.Sinistra:
+                    SommaColonna = -1;
+                    break;
+                case eTraiettoria.AltoSinistra:
+                    SommaColonna = -1;
+                    SommaRiga = 1;
+                    break;
+            }
+        }
+
+        //Metodi del program
         static public void ScomponiPosizione(string Posizione, out char Colonna, out int Riga)
         {
             Riga = Convert.ToInt32(Posizione.Substring(1, 1));
@@ -41,6 +93,66 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             
         }
 
+        internal static List<ClsCasellaDL> RestituisciPercorso(ClsCasellaDL CasellaPatenza, ClsCasellaDL CasellaArrivo, ClsScacchieraDL Scacchiera)
+        {
+            List<ClsCasellaDL> Path = new List<ClsCasellaDL>();
+            int RigaDestinazione = CasellaArrivo.Riga;
+            int ColonnaDestinazione = CasellaArrivo.Colonna;
+            int RigaPuntatrice = CasellaPatenza.Riga;
+            int ColonnaPuntatrice = CasellaPatenza.Colonna;
+            ClsCasellaDL CasellaNelPath = null;
+
+            eTraiettoria TraiettoriaPercorso = TrovaTraiettoria(CasellaPatenza.Posizione, CasellaArrivo.Posizione);
+            RestituisciCombinazioniTraiettoria(TraiettoriaPercorso, out int SommaRiga, out int SommaColonna);
+            do
+            {
+                RigaPuntatrice += SommaRiga;
+                ColonnaPuntatrice += SommaColonna;
+                CasellaNelPath = Scacchiera.Scacchiera[RigaPuntatrice, ColonnaPuntatrice];
+                Path.Add(CasellaNelPath);
+            } while (CasellaNelPath != CasellaArrivo);
+
+            return Path; 
+        }
+
+        private static eTraiettoria TrovaTraiettoria(string PosizionePartenza, string PosizioneArrivo)
+        {
+            ScomponiPosizione(PosizionePartenza, out char ColonnaPartenza, out int RigaPartenza);
+            ScomponiPosizione(PosizioneArrivo, out char ColonnaArrivo, out int RigaArrivo);
+
+            int Differenza_Colonna;
+            int Differenza_Riga;
+
+            Differenza_Colonna = ColonnaPartenza - ColonnaArrivo;
+            Differenza_Riga = RigaPartenza - RigaArrivo;
+
+            if(Differenza_Colonna < 0) //Spostamento a Destra
+            {
+                if (Differenza_Riga > 0)
+                    return eTraiettoria.BassoDestra;
+                else if (Differenza_Riga == 0)
+                    return eTraiettoria.Destra;
+                else
+                    return eTraiettoria.AltoDestra;
+            }
+            else if(Differenza_Colonna == 0) //Spostamento Alto o Basso
+            {
+                if (Differenza_Riga > 0)
+                    return eTraiettoria.Basso;
+                else
+                    return eTraiettoria.Alto;
+            }
+            else //Spostamento a Sinistra
+            {
+                if (Differenza_Riga > 0)
+                    return eTraiettoria.BassoSinistra;
+                else if (Differenza_Riga == 0)
+                    return eTraiettoria.Sinistra;
+                else
+                    return eTraiettoria.AltoSinistra;
+            }
+        }
+
         public static bool DentroLaScacchiera(string Posizione, bool ControlloPerMatrice)
         {
 
@@ -54,9 +166,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             }
             else
             {
-                char Colonna;
-                int Riga;
-                ScomponiPosizione(Posizione, out Colonna, out Riga);
+                ScomponiPosizione(Posizione, out char Colonna, out int Riga);
 
                 if (Riga >= 1 && Riga <= 8 && Colonna >= 65 && Colonna <= 72)
                     return true;

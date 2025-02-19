@@ -1,4 +1,9 @@
 
 .vs/Il_Matto_Scacco_Autiero_Boccoli/v15/
+<<<<<<< HEAD
 
 Il_Matto_Scacco_Autiero_Boccoli/obj/Debug/
+=======
+
+*.cache
+>>>>>>> Boccoli
