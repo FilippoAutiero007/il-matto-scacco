@@ -13,15 +13,15 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         /// </summary>
         /// <param name="PosizioneDiPartenza">Casella da dove la mossa parte</param>
         /// <param name="PosizioneDiArrivo">Casella di destinazione della mossa</param>
-        /// <param name="Giocatore">Il giocatore che esegue tale mossa</param>
-        /// <param name="Scacchiera">La schhiera dove la mossa viene fatta</param>
+        /// <param name="Giocatore">Il giocatore che esegue la mossa</param>
+        /// <param name="Scacchiera">La scacchiera dove la mossa viene fatta</param>
         static public void Mossa(ClsCasellaDL PosizioneDiPartenza, ClsCasellaDL PosizioneDiArrivo, ClsGiocatoreDL Giocatore, ClsScacchieraDL Scacchiera)
         {
             ClsPezzoDL PezzoDaMuovere = PosizioneDiPartenza.PezzoOspitato;
             bool MossaPossibile = false;
             if(PezzoDaMuovere is ClsPedoneDL)
             {
-
+                MossaPossibile = ClsPedoneBL.MossaDelPedonePossibile((ClsPedoneDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
             }
             else if(PezzoDaMuovere is ClsCavalloDL)
             {
@@ -46,6 +46,22 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 
             if(MossaPossibile)
             {
+                List<ClsCasellaDL> Path = Program.RestituisciPercorso(PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
+                try
+                {
+
+                }
+                catch (Exception ex)
+                {
+                    switch(ex.Message)
+                    {
+                        case "":
+                            break;
+                        default:
+                            throw new Exception("Errore");
+
+                    }
+                }
                 Program.EseguiMossa(PosizioneDiPartenza, PosizioneDiArrivo, Giocatore, Scacchiera);
             }
             else
