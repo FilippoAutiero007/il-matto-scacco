@@ -21,7 +21,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             int Spostameto = PedoneDaMuovere.Colore == Program.eColore.Bianco ? 1 : -1;
 
             
-            if (Colonna == NuovaColonna) //Il pedone si sta spostando orizzontalmente
+            if (Colonna == NuovaColonna) //Il pedone si sta spostando verticalmente
             {
                 int DifferenzaRiga = Posizione.Riga.CompareTo(NuovaPosizione.Riga);
                 if (DifferenzaRiga == Spostameto)
