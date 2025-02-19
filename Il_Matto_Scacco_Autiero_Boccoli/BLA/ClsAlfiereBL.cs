@@ -9,21 +9,20 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
     static class ClsAlfiereBL
     {
         #region Metodi
-        public static bool MossaDellAlfierePossibile(string PosizioneAlfiere, string NuovaPosizioneAlfiere)
+        public static bool MossaDellAlfierePossibile(ClsPedoneDL AlfiereDaMuovere, ClsCasellaDL Posizione, ClsCasellaDL NuovaPosizione, ClsScacchieraDL Scacchiera)
         {
-            char Colonna, NuovaColonna;
-            int Riga, NuovaRiga;
-            int SommaPerRiga, SommaPerColonna;
+            int Colonna = Posizione.Colonna;
+            int NuovaColonna = NuovaPosizione.Colonna;
+            int Riga = Posizione.Riga;
+            int NuovaRiga = NuovaPosizione.Riga;
 
-            Program.ScomponiPosizione(PosizioneAlfiere, out Colonna, out Riga);
-            Program.ScomponiPosizione(NuovaPosizioneAlfiere, out NuovaColonna, out NuovaRiga);
 
             if (Colonna == NuovaColonna || Riga == NuovaRiga)
                 return false;
             else
             {
                 if (Colonna > NuovaColonna)
-                    SommaPerColonna = -1;
+                   Program.e SommaPerColonna = -1;
                 else
                     SommaPerColonna = 1;
 
@@ -35,9 +34,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                 while (Program.DentroLaScacchiera(Colonna + Convert.ToString(Riga), false))
                 {
                     Riga += SommaPerRiga;
-                    int ColonnaNumeri = Convert.ToInt32(Colonna);
-                    ColonnaNumeri += SommaPerColonna;
-                    Colonna = Convert.ToChar(ColonnaNumeri);
+                   
 
                     if (Colonna + Convert.ToString(Riga) == NuovaPosizioneAlfiere)
                         return true;
