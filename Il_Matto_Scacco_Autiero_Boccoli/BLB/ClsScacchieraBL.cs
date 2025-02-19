@@ -57,5 +57,53 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             }
             return ListaPannelli;
         }
+        internal static List<Panel> TrovaListaPannelliNero(ClsScacchieraDL Scacchiera)
+        {
+            List<Panel> ListaPannelli = new List<Panel>();
+            char _LetteraColonna = 'H';
+            int DimensioneX = Scacchiera.DimensioneX;
+            int DimensioneY = Scacchiera.DimensioneY;
+            bool _AlternanzaColonna = false;
+            bool _AlternanzaRiga = true;
+
+            for (int i = DimensioneX - 1; i >= 0; i--)
+            {
+                for (int j = DimensioneY - 1; j >= 0; j--)
+                {
+                    Panel pnl = new Panel()
+                    {
+                        Name = "Casella" + _LetteraColonna.ToString() + (i + 1).ToString(),
+                        Size = new Size(80, 80),
+                        Location = new Point(10 + j * 80, 10 + (DimensioneX - 1 - i) * 80)
+                    };
+
+                    if (_AlternanzaColonna)
+                    {
+                        pnl.BackColor = Color.Black;
+                        _AlternanzaColonna = false;
+                    }
+                    else
+                    {
+                        pnl.BackColor = Color.White;
+                        _AlternanzaColonna = true;
+                    }
+
+                    ListaPannelli.Add(pnl);
+                    _LetteraColonna--;
+                }
+                _LetteraColonna = 'H';
+                if (_AlternanzaRiga)
+                {
+                    _AlternanzaColonna = true;
+                    _AlternanzaRiga = false;
+                }
+                else
+                {
+                    _AlternanzaRiga = true;
+                    _AlternanzaColonna = false;
+                }
+            }
+            return ListaPannelli;
+        }
     }
 }
