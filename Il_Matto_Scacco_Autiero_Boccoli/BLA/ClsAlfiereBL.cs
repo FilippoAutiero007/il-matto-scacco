@@ -9,7 +9,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
     static class ClsAlfiereBL
     {
         #region Metodi
-        public static bool MossaDellAlfierePossibile(ClsPedoneDL AlfiereDaMuovere, ClsCasellaDL Posizione, ClsCasellaDL NuovaPosizione, ClsScacchieraDL Scacchiera)
+        public static bool MossaDellAlfierePossibile(ClsAlfiereDL AlfiereDaMuovere, ClsCasellaDL Posizione, ClsCasellaDL NuovaPosizione, ClsScacchieraDL Scacchiera)
         {
             int Colonna = Posizione.Colonna;
             int NuovaColonna = NuovaPosizione.Colonna;
