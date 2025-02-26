@@ -38,6 +38,19 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             AltoSinistra
         }
 
+        public enum eTipoCasella
+        {
+            Normale,
+            Ghiacciata,
+            Trappola,
+            Portale,
+            Protetta,
+            Fango,
+            Burrone,
+            Oscura,
+            Muro
+        }
+        //Metodi del program
         internal static void RestituisciCombinazioniTraiettoria(eTraiettoria Traiettoria, out int SommaRiga, out int SommaColonna)
         {
             SommaRiga = 0;
@@ -76,7 +89,6 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             }
         }
 
-        //Metodi del program
         static public void ScomponiPosizione(string Posizione, out char Colonna, out int Riga)
         {
             Riga = Convert.ToInt32(Posizione.Substring(1, 1));

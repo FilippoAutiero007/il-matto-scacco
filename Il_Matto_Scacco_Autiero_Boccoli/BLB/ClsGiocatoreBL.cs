@@ -25,43 +25,49 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             }
             else if(PezzoDaMuovere is ClsCavalloDL)
             {
-
+                MossaPossibile = ClsCavalloBL.MossaDelCavalloPossibile((ClsCavalloDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
             }
             else if (PezzoDaMuovere is ClsAlfiereDL)
             {
-
+                MossaPossibile = ClsAlfiereBL.MossaDellAlfierePossibile((ClsAlfiereDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
             }
             else if (PezzoDaMuovere is ClsTorreDL)
             {
-
+                MossaPossibile = ClsTorreBL.MossaDellaTorrePossibile((ClsTorreDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
             }
             else if (PezzoDaMuovere is ClsReginaDL)
             {
-
+                MossaPossibile = ClsReginaBL.MossaDellaReginaPossibile((ClsReginaDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
             }
             else if(PezzoDaMuovere is ClsReDL)
             {
-
+                MossaPossibile = ClsReBL.MossaDelRePossibile((ClsReDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
             }
 
             if(MossaPossibile)
             {
                 List<ClsCasellaDL> Path = Program.RestituisciPercorso(PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
-                try
+                bool MossaFinale;
+                foreach (ClsCasellaDL Casella in Path)
                 {
-
-                }
-                catch (Exception ex)
-                {
-                    switch(ex.Message)
+                    MossaFinale = Casella == Path.Last();
+                    try
                     {
-                        case "":
-                            break;
-                        default:
-                            throw new Exception("Errore");
+                        Casella.PezzoOspitato = PezzoDaMuovere;
+                    }
+                    catch (Exception ex)
+                    {
+                        switch (ex.Message)
+                        {
+                            case "Scivola":
+                                break;
+                            default:
+                                throw new Exception("Errore");
 
+                        }
                     }
                 }
+                
                 Program.EseguiMossa(PosizioneDiPartenza, PosizioneDiArrivo, Giocatore, Scacchiera);
             }
             else
