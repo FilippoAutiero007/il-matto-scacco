@@ -8,16 +8,17 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 {
     class ClsCentauroDL : ClsCavalloDL
     {
-        public ClsCentauroDL(ClsCasellaDL Posizione, bool InGioco, Program.eColore Colore) : base(InGioco, Colore)
+        public ClsCentauroDL(bool InGioco, Program.eColore Colore) : base(InGioco, Colore)
         {
-            this.InGioco = InGioco;
-            this.Colore = Colore;
-        } 
-    
+
+        }
+
         #region Variabili
+        bool direzioneAvanti;
 
         #endregion
         #region Proprieta
+        public bool DirezioneAvanti { get => direzioneAvanti; set => direzioneAvanti = value; }
 
         #endregion
     }

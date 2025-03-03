@@ -6,12 +6,11 @@ using System.Threading.Tasks;
 
 namespace Il_Matto_Scacco_Autiero_Boccoli
 {
-    class ClsGuardianoDeltempoDL : ClsPezzoDL
+    class ClsGuardianoDeltempoDL : ClsReSpecialeDL
     {
         public ClsGuardianoDeltempoDL(bool InGioco, Program.eColore Colore) : base(InGioco, Colore)
         {
-            this.InGioco = InGioco;
-            this.Colore = Colore;
+
         } 
     
         #region Variabili

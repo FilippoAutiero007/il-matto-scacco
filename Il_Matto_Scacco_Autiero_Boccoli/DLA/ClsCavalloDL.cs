@@ -8,10 +8,9 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 {
     class ClsCavalloDL : ClsPezzoDL
     {
-        public ClsCavalloDL(ClsCasellaDL Posizione, bool InGioco, Program.eColore Colore) : base(InGioco, Colore)
+        public ClsCavalloDL(bool InGioco, Program.eColore Colore) : base(InGioco, Colore)
         {
-            this.InGioco = InGioco;
-            this.Colore = Colore;
+
         } 
     
 

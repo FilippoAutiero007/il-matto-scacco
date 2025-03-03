@@ -10,8 +10,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
     {
         public ClsReDL(bool InGioco, Program.eColore Colore) : base(InGioco, Colore)
         {
-            this.InGioco = InGioco;
-            this.Colore = Colore;
+            
         }
         #region Variabili
         int _numeroVite;
