@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -60,15 +60,15 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         internal static List<Panel> TrovaListaPannelliNero(ClsScacchieraDL Scacchiera)
         {
             List<Panel> ListaPannelli = new List<Panel>();
-            char _LetteraColonna = 'H'; 
+            char _LetteraColonna = 'H';
             int DimensioneX = Scacchiera.DimensioneX;
             int DimensioneY = Scacchiera.DimensioneY;
-                bool _AlternanzaColonna = false;
-                bool _AlternanzaRiga = true;
+            bool _AlternanzaColonna = false;
+            bool _AlternanzaRiga = true;
 
-            for (int i = DimensioneX - 1; i >= 0; i--) 
+            for (int i = DimensioneX - 1; i >= 0; i--)
             {
-                for (int j = DimensioneY - 1; j >= 0; j--) 
+                for (int j = DimensioneY - 1; j >= 0; j--)
                 {
                     Panel pnl = new Panel()
                     {
@@ -105,6 +105,5 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             }
             return ListaPannelli;
         }
-
     }
 }
