@@ -8,10 +8,9 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 {
     class ClsPegasoDL : ClsCavalloDL
     {
-        public ClsPegasoDL(ClsCasellaDL Posizione, bool InGioco, Program.eColore Colore) : base(InGioco, Colore)
+        public ClsPegasoDL(bool InGioco, Program.eColore Colore) : base(InGioco, Colore)
         {
-            this.InGioco = InGioco;
-            this.Colore = Colore;
+
         } 
     
         #region Variabili

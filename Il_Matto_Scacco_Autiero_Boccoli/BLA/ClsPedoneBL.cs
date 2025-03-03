@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -20,7 +20,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             //In base al colore del pedone il suo spostamento sarà verso l'alto o il basso
             int Spostameto = PedoneDaMuovere.Colore == Program.eColore.Bianco ? 1 : -1;
 
-            
+
             if (Colonna == NuovaColonna) //Il pedone si sta spostando verticalmente
             {
                 int DifferenzaRiga = Posizione.Riga.CompareTo(NuovaPosizione.Riga);
@@ -41,7 +41,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                 else
                     return false;
             }
-            else if (Scacchiera.Scacchiera[NuovaRiga, NuovaColonna].PezzoOspitato != null)                   
+            else if (Scacchiera.Scacchiera[NuovaRiga, NuovaColonna].PezzoOspitato != null)
             {
                 if (NuovaColonna == Colonna + Spostameto)
                 {
@@ -56,8 +56,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             else
                 return false;
         }
-        
-        
+
         #endregion
     }
 }

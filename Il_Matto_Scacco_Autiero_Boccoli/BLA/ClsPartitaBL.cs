@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Il_Matto_Scacco_Autiero_Boccoli
 {
-    static class ClsPartitaBl
+    static class ClsPartitaBL
     {
         #region Metodi
 

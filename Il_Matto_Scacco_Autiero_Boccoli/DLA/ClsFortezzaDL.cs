@@ -6,12 +6,20 @@ using System.Threading.Tasks;
 
 namespace Il_Matto_Scacco_Autiero_Boccoli
 {
+<<<<<<< HEAD
     class ClsClsFortezzaDL : ClsTorreDL
+=======
+    class ClsFortezzaDL : ClsTorreDL
+>>>>>>> Autiero
     {
-        public ClsClsFortezzaDL(ClsCasellaDL Posizione, bool InGioco, Program.eColore Colore) : base(Posizione, InGioco, Colore)
+        public ClsFortezzaDL(bool InGioco, Program.eColore Colore) : base(InGioco, Colore)
         {
+<<<<<<< HEAD
             this.InGioco = InGioco;
             this.Colore = Colore;
+=======
+
+>>>>>>> Autiero
         } 
     
         #region Variabili

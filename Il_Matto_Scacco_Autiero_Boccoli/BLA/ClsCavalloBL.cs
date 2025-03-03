@@ -9,14 +9,13 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
     static class ClsCavalloBL 
     {
         #region Metodi
-        private static bool MossaDelCavalloPossibile(string PosizioneCavallo, string NuovaPosizioneCavallo)
+        private static bool MossaDelCavalloPossibile(ClsCavalloDL CavalloDaMuovere, ClsCasellaDL Posizione, ClsCasellaDL NuovaPosizione, ClsScacchieraDL Scacchiera)
         {
-            //Mossa del cavallo
-            char Colonna, NuovaColonna;
-            int Riga, NuovaRiga;
+            int Colonna = Posizione.Colonna;
+            int NuovaColonna = NuovaPosizione.Colonna;
+            int Riga = Posizione.Riga;
+            int NuovaRiga = NuovaPosizione.Riga;
 
-            Program.ScomponiPosizione(PosizioneCavallo, out Colonna, out Riga);
-            Program.ScomponiPosizione(NuovaPosizioneCavallo, out NuovaColonna, out NuovaRiga);
 
             if (NuovaRiga == Riga + 1 || NuovaRiga == Riga - 1)
             {

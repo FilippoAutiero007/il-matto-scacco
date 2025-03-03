@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,7 +10,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 {
     static class ClsScacchieraBL
     {
-        internal static List<Panel> TrovaListaPannelli(ClsScacchieraDL Scacchiera)
+        internal static List<Panel> TrovaListaPannelliBianco(ClsScacchieraDL Scacchiera)
         {
             List<Panel> ListaPannelli = new List<Panel>();
             char _LetteraColonna = 'A';
