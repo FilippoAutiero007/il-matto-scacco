@@ -8,11 +8,12 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 {
     class ClsCasellaDL
     {
-        public ClsCasellaDL(int Riga, int Colonna, string Posizione, Program.eColore Colore, ClsPezzoDL PezzoOspitato = null)
+        public ClsCasellaDL(int Riga, int Colonna, string Posizione, Program.eTipoCasella Tipo, Program.eColore Colore, ClsPezzoDL PezzoOspitato = null)
         {
             this.Riga = Riga;
             this.Colonna = Colonna;
             this.Posizione = Posizione;
+            this.Tipo = Tipo;
             this.Colore = Colore;
             this.PezzoOspitato = PezzoOspitato;
         }
@@ -20,6 +21,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         int _riga;
         int _colonna;
         string _posizione;
+        Program.eTipoCasella _tipo;
         ClsPezzoDL _pezzoOspitato;
         Program.eColore _colore;
 
@@ -28,12 +30,45 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         #region PROPRIETA'
         public int Riga { get => _riga; set => _riga = value; }
         public int Colonna { get => _colonna; set => _colonna = value; }
+        internal Program.eTipoCasella Tipo { get => _tipo; set => _tipo = value; }
         public string Posizione { get => _posizione; set => _posizione = value; }
         internal Program.eColore Colore { get => _colore; set => _colore = value; }
         public ClsPezzoDL PezzoOspitato
         {
             set
             {
+                switch (_tipo)
+                {
+                    case Program.eTipoCasella.Normale:
+                        _pezzoOspitato = value;
+                        break;
+                    case Program.eTipoCasella.Ghiacciata:
+                        _pezzoOspitato = value;
+                        throw new Exception("Scivola");
+                    case Program.eTipoCasella.Trappola:
+                        _pezzoOspitato = value;
+                        throw new Exception("Trappola");
+                    case Program.eTipoCasella.Portale:
+                        _pezzoOspitato = value;
+                        throw new Exception("Portale");
+                    case Program.eTipoCasella.Protetta:
+                        _pezzoOspitato = value;
+                        throw new Exception("Protetta");
+                    case Program.eTipoCasella.Fango:
+                        _pezzoOspitato = value;
+                        throw new Exception("Fango");
+                    case Program.eTipoCasella.Burrone:
+                        _pezzoOspitato = value;
+                        throw new Exception("Burrone");
+                    case Program.eTipoCasella.Oscura:
+                        _pezzoOspitato = value;
+                        throw new Exception("Oscura");
+                    case Program.eTipoCasella.Muro:
+                        _pezzoOspitato = value;
+                        throw new Exception("Muro");
+                    default:
+                        break;
+                }
                 _pezzoOspitato = value;
             }
             get
@@ -41,6 +76,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                 return _pezzoOspitato;
             }               
         }
+
         #endregion
     }
 }
