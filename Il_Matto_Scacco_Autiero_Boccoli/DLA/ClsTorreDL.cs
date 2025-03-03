@@ -8,10 +8,9 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 {
     class ClsTorreDL : ClsPezzoDL
     {
-        public ClsTorreDL(ClsCasellaDL Posizione, bool InGioco, Program.eColore Colore) : base(InGioco, Colore)
+        public ClsTorreDL(bool InGioco, Program.eColore Colore) : base(InGioco, Colore)
         {
-            this.InGioco = InGioco;
-            this.Colore = Colore;
+
         } 
 
         #region Variabili

@@ -20,13 +20,13 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             switch (traiettoria)
             {
                 case Program.eTraiettoria.Alto:
-                        return true;
+                    return true;
                 case Program.eTraiettoria.Basso:
-                        return true;
+                    return true;
                 case Program.eTraiettoria.Destra:
-                        return true;
+                    return true;
                 case Program.eTraiettoria.Sinistra:
-                        return true;
+                    return true;
                 default:
                     if (Colonna == NuovaColonna || Riga == NuovaRiga)
                         return false;

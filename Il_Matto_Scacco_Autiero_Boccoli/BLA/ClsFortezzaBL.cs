@@ -9,7 +9,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
     static class ClsFortezzaBL
     {
         #region Metodi
-        private static bool MossaDellaFortezzaPossibile(ClsTorreDL FortezzaDaMuovere, ClsCasellaDL Posizione, ClsCasellaDL NuovaPosizione, ClsScacchieraDL Scacchiera)
+        private static bool MossaDellaFortezzaPossibile(ClsFortezzaDL FortezzaDaMuovere, ClsCasellaDL Posizione, ClsCasellaDL NuovaPosizione, ClsScacchieraDL Scacchiera)
         {
             int Riga = Posizione.Riga;
             int NuovaRiga = NuovaPosizione.Riga;

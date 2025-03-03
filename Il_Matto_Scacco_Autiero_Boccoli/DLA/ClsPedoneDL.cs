@@ -8,10 +8,8 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 {
     class ClsPedoneDL : ClsPezzoDL
     {
-        public ClsPedoneDL (ClsCasellaDL Posizione, bool InGioco, Program.eColore Colore) : base(InGioco, Colore)
+        public ClsPedoneDL (bool InGioco, Program.eColore Colore) : base(InGioco, Colore)
         {
-            this.InGioco = InGioco;
-            this.Colore = Colore;
             MossaLungaFatta = false; //La prima mossa del pedone può essere "lunga"
         }
         #region Variabili

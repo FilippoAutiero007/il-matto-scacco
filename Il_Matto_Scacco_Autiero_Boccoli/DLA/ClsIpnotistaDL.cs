@@ -8,10 +8,9 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 {
     class ClsIpnotistaDL : ClsAlfiereDL
     {
-        public ClsIpnotistaDL(ClsCasellaDL Posizione, bool InGioco, Program.eColore Colore) : base(InGioco, Colore)
+        public ClsIpnotistaDL(bool InGioco, Program.eColore Colore) : base(InGioco, Colore)
         {
-            this.InGioco = InGioco;
-            this.Colore = Colore;
+
         } 
     
         #region Variabili

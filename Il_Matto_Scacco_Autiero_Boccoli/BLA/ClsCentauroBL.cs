@@ -9,7 +9,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
     static class ClsCentauroBL
     {
         #region Metodi
-        private static bool MossaDellaCentauroPossibile (ClsCavalloDL CentauroDaMuovere, ClsCasellaDL Posizione, ClsCasellaDL NuovaPosizione, ClsScacchieraDL Scacchiera)
+        private static bool MossaDellaCentauroPossibile (ClsCentauroDL CentauroDaMuovere, ClsCasellaDL Posizione, ClsCasellaDL NuovaPosizione, ClsScacchieraDL Scacchiera)
         {
             int Riga = Posizione.Riga;
             int NuovaRiga = NuovaPosizione.Riga;
