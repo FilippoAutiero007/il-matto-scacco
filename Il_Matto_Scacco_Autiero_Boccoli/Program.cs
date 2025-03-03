@@ -127,7 +127,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             return Path; 
         }
 
-        private static eTraiettoria TrovaTraiettoria(string PosizionePartenza, string PosizioneArrivo)
+        public static eTraiettoria TrovaTraiettoria(string PosizionePartenza, string PosizioneArrivo)
         {
             ScomponiPosizione(PosizionePartenza, out char ColonnaPartenza, out int RigaPartenza);
             ScomponiPosizione(PosizioneArrivo, out char ColonnaArrivo, out int RigaArrivo);
@@ -165,67 +165,6 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             }
         }
 
-        public static bool DentroLaScacchiera(string Posizione, bool ControlloPerMatrice)
-        {
-            List<ClsCasellaDL> Path = new List<ClsCasellaDL>();
-            int RigaDestinazione = CasellaArrivo.Riga;
-            int ColonnaDestinazione = CasellaArrivo.Colonna;
-            int RigaPuntatrice = CasellaPatenza.Riga;
-            int ColonnaPuntatrice = CasellaPatenza.Colonna;
-            ClsCasellaDL CasellaNelPath = null;
-
-            eTraiettoria TraiettoriaPercorso = TrovaTraiettoria(CasellaPatenza.Posizione, CasellaArrivo.Posizione);
-            RestituisciCombinazioniTraiettoria(TraiettoriaPercorso, out int SommaRiga, out int SommaColonna);
-            do
-            {
-                RigaPuntatrice += SommaRiga;
-                ColonnaPuntatrice += SommaColonna;
-                CasellaNelPath = Scacchiera.Scacchiera[RigaPuntatrice, ColonnaPuntatrice];
-                Path.Add(CasellaNelPath);
-            } while (CasellaNelPath != CasellaArrivo);
-
-            return Path;
-        }
-
-        public static eTraiettoria TrovaTraiettoria(string PosizionePartenza, string PosizioneArrivo)
-        {
-            ScomponiPosizione(PosizionePartenza, out char ColonnaPartenza, out int RigaPartenza);
-            ScomponiPosizione(PosizioneArrivo, out char ColonnaArrivo, out int RigaArrivo);
-
-            int Differenza_Colonna;
-            int Differenza_Riga;
-
-            Differenza_Colonna = ColonnaPartenza - ColonnaArrivo;
-            Differenza_Riga = RigaPartenza - RigaArrivo;
-
-            if (Differenza_Colonna < 0) //Spostamento a Destra
-            {
-                if (Differenza_Riga > 0)
-                    return eTraiettoria.BassoDestra;
-                else if (Differenza_Riga == 0)
-                    return eTraiettoria.Destra;
-                else
-                    return eTraiettoria.AltoDestra;
-            }
-            else if (Differenza_Colonna == 0) //Spostamento Alto o Basso
-            {
-                ScomponiPosizione(Posizione, out char Colonna, out int Riga);
-
-                if (Riga >= 1 && Riga <= 8 && Colonna >= 65 && Colonna <= 72)
-                    return true;
-                else
-                    return eTraiettoria.Alto;
-            }
-            else //Spostamento a Sinistra
-            {
-                if (Differenza_Riga > 0)
-                    return eTraiettoria.BassoSinistra;
-                else if (Differenza_Riga == 0)
-                    return eTraiettoria.Sinistra;
-                else
-                    return eTraiettoria.AltoSinistra;
-            }
-        }
 
         public static bool DentroLaScacchiera(string Posizione )
         {

@@ -9,7 +9,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
     static class ClsCavalloBL 
     {
         #region Metodi
-        private static bool MossaDelCavalloPossibile(ClsCavalloDL CavalloDaMuovere, ClsCasellaDL Posizione, ClsCasellaDL NuovaPosizione, ClsScacchieraDL Scacchiera)
+        public static bool MossaDelCavalloPossibile(ClsCavalloDL CavalloDaMuovere, ClsCasellaDL Posizione, ClsCasellaDL NuovaPosizione, ClsScacchieraDL Scacchiera)
         {
             int Colonna = Posizione.Colonna;
             int NuovaColonna = NuovaPosizione.Colonna;

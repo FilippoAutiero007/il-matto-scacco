@@ -8,6 +8,12 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 {
     public class ClsPartitaDL
     {
+        public ClsPartitaDL(ClsGiocatoreDL Giocatore1, ClsGiocatoreDL Giocatore2, ClsScacchieraDL Scacchiera)
+        {
+            this.Giocatore1 = Giocatore1;
+            this.Giocatore2 = Giocatore2;
+            this.Scacchiera = Scacchiera;
+        }
         #region Variabili
         ClsGiocatoreDL _giocatore1;
         ClsGiocatoreDL _giocatore2;

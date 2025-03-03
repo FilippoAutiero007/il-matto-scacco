@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Il_Matto_Scacco_Autiero_Boccoli
 {
-    class ClsGiocatoreDL
+     public class ClsGiocatoreDL
     {
 
         public ClsGiocatoreDL(string Nome, int PartiteVinte, int Energia)

@@ -9,7 +9,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
     static class ClsReBL
     {
         #region Metodi
-        private static bool MossaDelRePossibile(ClsReDL ReDaMuovere, ClsCasellaDL Posizione, ClsCasellaDL NuovaPosizione, ClsScacchieraDL Scacchiera)
+        public static bool MossaDelRePossibile(ClsReDL ReDaMuovere, ClsCasellaDL Posizione, ClsCasellaDL NuovaPosizione, ClsScacchieraDL Scacchiera)
         {
             int Colonna = Posizione.Colonna;
             int NuovaColonna = NuovaPosizione.Colonna;

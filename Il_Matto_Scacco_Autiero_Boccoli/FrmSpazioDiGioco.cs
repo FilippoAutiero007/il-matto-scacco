@@ -28,7 +28,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         {
             InitializeComponent();
             this.Partita = Partita;
-            ListaPannelli = (ClsScacchieraBL.TrovaListaPannelli(Partita.Scacchiera));
+            ListaPannelli = (ClsScacchieraBL.TrovaListaPannelliBianco(Partita.Scacchiera));
             CreaScachieraDiPanel(ListaPannelli);
             GeneraPezzi();
         }
@@ -133,7 +133,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             char _LetteraColonna = 'A';
             for (int i = 0; i < 8; i++)
             {
-                Panel pnl = (Panel)this.Controls["Casella" + _LetteraColonna.ToString() + "2"];
+                Panel pnl = (Panel)this.Controls["Casella" + _LetteraColonna.ToString() + "6"];
                 PictureBox pb = new PictureBox();
                 pb.Name = "PedoneBianco" + (i + 1).ToString();
                 pb.Tag = "Pedone";

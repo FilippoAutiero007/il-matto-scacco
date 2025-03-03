@@ -8,5 +8,51 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 {
     static class ClsSoldatoBL
     {
+        public static bool MossaDelSoldatoPossibile(ClsSoldatoDL SoldatoDaMuovere, ClsCasellaDL Posizione, ClsCasellaDL NuovaPosizione, ClsScacchieraDL Scacchiera)
+        {
+            int Colonna = Posizione.Colonna;
+            int NuovaColonna = NuovaPosizione.Colonna;
+            int Riga = Posizione.Riga;
+            int NuovaRiga = NuovaPosizione.Riga;
+
+            //In base al colore del pedone il suo spostamento sarà verso l'alto o il basso
+            int Spostameto = SoldatoDaMuovere.Colore == Program.eColore.Bianco ? 1 : -1;
+
+
+            if (Colonna == NuovaColonna) //Il pedone si sta spostando verticalmente
+            {
+                int DifferenzaRiga = Posizione.Riga.CompareTo(NuovaPosizione.Riga);
+                if (DifferenzaRiga == Spostameto)
+                {
+                    if (NuovaPosizione.Riga == Posizione.Riga + (Spostameto * 2))
+                    {
+                        if (SoldatoDaMuovere.MossaLungaFatta)
+                            return false;
+                        else
+                            return true;
+                    }
+                    else if (NuovaRiga == Riga + Spostameto)
+                        return true;
+                    else
+                        return false;
+                }
+                else
+                    return false;
+            }
+            else if (Scacchiera.Scacchiera[NuovaRiga, NuovaColonna].PezzoOspitato != null)
+            {
+                if (NuovaColonna == Colonna + Spostameto)
+                {
+                    if (NuovaRiga == Riga + Spostameto)
+                        return true;
+                    else
+                        return false;
+                }
+                else
+                    return false;
+            }
+            else
+                return false;
+        }
     }
 }
