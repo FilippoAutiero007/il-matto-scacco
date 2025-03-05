@@ -30,12 +30,27 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             {
                 NomeGiocatore1 = tbGiocatore1.Text;
                 NomeGiocatore2 = tbGiocatore2.Text;
+<<<<<<< HEAD
                
+=======
+                try
+                {
+
+                }
+                catch (Exception ex)
+                {
+
+                    throw;
+                }
+                //PartiteVinte1 = TrovaPartiteVinteGiocatore(NomeGiocatore1);
+                //PartiteVinte2 = TrovaPartiteVinteGiocatore(NomeGiocatore2);
+>>>>>>> origin/main
                 ClsScacchieraDL Scacchiera = new ClsScacchieraDL(8, 8);//Per ora li metto così ma dopo deve essere dinamico, forse server una nuova form
                 ClsGiocatoreDL Giocatore1 = new ClsGiocatoreDL(NomeGiocatore1, PartiteVinte1, 0);
                 ClsGiocatoreDL Giocatore2 = new ClsGiocatoreDL(NomeGiocatore2, PartiteVinte2, 0);
-                //FrmSpazioDiGioco frmSpazioDiGioco = new FrmSpazioDiGioco();
-                //frmSpazioDiGioco.ShowDialog();
+                ClsPartitaDL Partita = new ClsPartitaDL(Giocatore1, Giocatore2, Scacchiera);
+                FrmSpazioDiGioco frmSpazioDiGioco = new FrmSpazioDiGioco(Partita);
+                frmSpazioDiGioco.ShowDialog();
             }
             else
             {

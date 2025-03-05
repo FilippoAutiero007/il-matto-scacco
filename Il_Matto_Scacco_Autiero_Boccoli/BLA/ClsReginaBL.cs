@@ -9,7 +9,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
     static class ClsReginaBL
     {
         #region Metodi
-        private static bool MossaDellaReginaPossibile(ClsReginaDL ReginaDaMuovere, ClsCasellaDL Posizione, ClsCasellaDL NuovaPosizione, ClsScacchieraDL Scacchiera)
+        public static bool MossaDellaReginaPossibile(ClsReginaDL ReginaDaMuovere, ClsCasellaDL Posizione, ClsCasellaDL NuovaPosizione, ClsScacchieraDL Scacchiera)
         {
             int Riga = Posizione.Riga;
             int NuovaRiga = NuovaPosizione.Riga;

@@ -10,7 +10,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
     {
         //CONTROLARE SE LA TRAIETORIA CHE MI RESTITUISCE IL METODO SIA CORRETTA E IN BASE A QUESTO RITORNARE TRUE O FALSE
         #region Metodi
-        private static bool MossaDellaTorrePossibile(ClsTorreDL TorreDaMuovere, ClsCasellaDL Posizione, ClsCasellaDL NuovaPosizione, ClsScacchieraDL Scacchiera)
+        public static bool MossaDellaTorrePossibile(ClsTorreDL TorreDaMuovere, ClsCasellaDL Posizione, ClsCasellaDL NuovaPosizione, ClsScacchieraDL Scacchiera)
         {
             int Riga = Posizione.Riga;
             int NuovaRiga = NuovaPosizione.Riga;

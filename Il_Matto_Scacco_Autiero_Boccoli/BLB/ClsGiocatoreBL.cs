@@ -23,9 +23,41 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             {
                 MossaPossibile = ClsPedoneBL.MossaDelPedonePossibile((ClsPedoneDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
             }
+<<<<<<< HEAD
            
 
             if(MossaPossibile)
+=======
+            else if(PezzoDaMuovere is ClsCavalloDL)
+            {
+                MossaPossibile = ClsCavalloBL.MossaDelCavalloPossibile((ClsCavalloDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
+            }
+            else if (PezzoDaMuovere is ClsAlfiereDL)
+            {
+                MossaPossibile = ClsAlfiereBL.MossaDellAlfierePossibile((ClsAlfiereDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
+            }
+            else if (PezzoDaMuovere is ClsTorreDL)
+            {
+                MossaPossibile = ClsTorreBL.MossaDellaTorrePossibile((ClsTorreDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
+            }
+            else if (PezzoDaMuovere is ClsReginaDL)
+            {
+                MossaPossibile = ClsReginaBL.MossaDellaReginaPossibile((ClsReginaDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
+            }
+            else if(PezzoDaMuovere is ClsReDL)
+            {
+                MossaPossibile = ClsReBL.MossaDelRePossibile((ClsReDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
+            }
+            else if (PezzoDaMuovere is ClsPegasoDL)
+            {
+                MossaPossibile = ClsPegasoBL.MossaDelPegasoPossibile((ClsPegasoDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
+            }
+            else if (PezzoDaMuovere is ClsSoldatoDL)
+            {
+                MossaPossibile = ClsSoldatoBL.MossaDelSoldatoPossibile((ClsSoldatoDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
+            }
+            if (MossaPossibile)
+>>>>>>> origin/main
             {
                 List<ClsCasellaDL> Path = Program.RestituisciPercorso(PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
                 bool MossaFinale;
