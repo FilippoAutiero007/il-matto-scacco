@@ -8,18 +8,11 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 {
     public class ClsScacchieraDL
     {
-        public ClsScacchieraDL(int DimensioneX, int DimensioneY)
-        {
-            this.DimensioneX = DimensioneX;
-            this.DimensioneY = DimensioneY;
-            this.Scacchiera = new ClsCasellaDL[this.DimensioneX, this.DimensioneY];
-        }
+       
         #region VARIABILI
         ClsCasellaDL[,] _scacchiera;
         int _dimensioneX;
         int _dimensioneY;
-
-
         #endregion
 
         #region PROPRIETA'
@@ -27,5 +20,13 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         public int DimensioneX { get => _dimensioneX; set => _dimensioneX = value; }
         internal ClsCasellaDL[,] Scacchiera { get => _scacchiera; set => _scacchiera = value; }
         #endregion
+
+        public ClsScacchieraDL(int DimensioneX, int DimensioneY)
+        {
+            this.DimensioneX = DimensioneX;
+            this.DimensioneY = DimensioneY;
+            Scacchiera = ClsScacchieraBL.CreaScacchiera(_dimensioneX, _dimensioneY);
+
+        }
     }
 }

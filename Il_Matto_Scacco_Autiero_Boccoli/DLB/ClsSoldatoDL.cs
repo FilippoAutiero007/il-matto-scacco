@@ -6,8 +6,12 @@ using System.Threading.Tasks;
 
 namespace Il_Matto_Scacco_Autiero_Boccoli
 {
-    class ClsSoldatoDL
+    class ClsSoldatoDL : ClsPedoneDL
     {
+        public ClsSoldatoDL(bool InGioco, Program.eColore Colore) : base(InGioco, Colore)
+        {
+
+        }
         #region VARIABILI
 
         #endregion
