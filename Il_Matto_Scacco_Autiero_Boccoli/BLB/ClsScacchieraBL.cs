@@ -57,6 +57,28 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             }
             return ListaPannelli;
         }
+
+        internal static ClsCasellaDL[,] CreaScacchiera(int dimensioneX, int dimensioneY)
+        {
+            bool AlternanzaColonna = false;
+            Program.eColore ColoreCasella;
+            ClsCasellaDL[,] Scacchiera = new ClsCasellaDL[dimensioneX, dimensioneY];
+            for (int i = 0; i < dimensioneX; i++)
+            {
+                ColoreCasella = AlternanzaColonna ? Program.eColore.Bianco : Program.eColore.Nero;
+                AlternanzaColonna = !AlternanzaColonna;
+                for (int j = 0; j < dimensioneY; j++)
+                {
+                    string Posizione = Program.ComponiPosizione(i, j);
+                    Scacchiera[i, j] = new ClsCasellaDL(i, j, Posizione,Program.eTipoCasella.Normale, ColoreCasella);
+                    ColoreCasella = ColoreCasella == Program.eColore.Nero ? Program.eColore.Bianco : Program.eColore.Nero; //Inverto il colore della casella
+                }
+            }
+            return Scacchiera;
+        }
+
+
+
         internal static List<Panel> TrovaListaPannelliNero(ClsScacchieraDL Scacchiera)
         {
             List<Panel> ListaPannelli = new List<Panel>();

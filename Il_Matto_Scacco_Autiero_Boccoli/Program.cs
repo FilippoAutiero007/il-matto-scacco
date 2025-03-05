@@ -94,6 +94,13 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             Riga = Convert.ToInt32(Posizione.Substring(1, 1));
             Colonna = Convert.ToChar((Posizione.ToUpper()).Substring(0, 1));
         }
+
+        static public string ComponiPosizione(int Riga, int Colonna)
+        {
+            char CharColonna = (char)(Colonna + 65);
+            Riga++;
+            return string.Concat(CharColonna, Riga.ToString());
+        }
         static public void TrovaPosizioniInArray(string Par_Posizione, out int Riga, out int Colonna)
         {
             Riga = Convert.ToInt32(Par_Posizione.Substring(1, 1)) - 1;

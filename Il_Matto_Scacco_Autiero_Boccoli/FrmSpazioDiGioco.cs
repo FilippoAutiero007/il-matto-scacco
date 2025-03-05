@@ -28,6 +28,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         {
             InitializeComponent();
             this.Partita = Partita;
+            TrunoDel = Program.eColore.Bianco;
             ListaPannelli = (ClsScacchieraBL.TrovaListaPannelliBianco(Partita.Scacchiera));
             CreaScachieraDiPanel(ListaPannelli);
             GeneraPezzi();

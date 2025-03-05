@@ -86,6 +86,7 @@
             this.tbGiocatore1.Name = "tbGiocatore1";
             this.tbGiocatore1.Size = new System.Drawing.Size(100, 20);
             this.tbGiocatore1.TabIndex = 7;
+            this.tbGiocatore1.Text = "Filippo";
             // 
             // tbGiocatore2
             // 
@@ -93,6 +94,7 @@
             this.tbGiocatore2.Name = "tbGiocatore2";
             this.tbGiocatore2.Size = new System.Drawing.Size(100, 20);
             this.tbGiocatore2.TabIndex = 9;
+            this.tbGiocatore2.Text = "Filippo";
             // 
             // label2
             // 
