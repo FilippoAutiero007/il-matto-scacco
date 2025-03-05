@@ -30,17 +30,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             {
                 NomeGiocatore1 = tbGiocatore1.Text;
                 NomeGiocatore2 = tbGiocatore2.Text;
-                try
-                {
-
-                }
-                catch (Exception ex)
-                {
-
-                    throw;
-                }
-                PartiteVinte1 = TrovaPartiteVinteGiocatore(NomeGiocatore1);
-                PartiteVinte2 = TrovaPartiteVinteGiocatore(NomeGiocatore2);
+               
                 ClsScacchieraDL Scacchiera = new ClsScacchieraDL(8, 8);//Per ora li metto così ma dopo deve essere dinamico, forse server una nuova form
                 ClsGiocatoreDL Giocatore1 = new ClsGiocatoreDL(NomeGiocatore1, PartiteVinte1, 0);
                 ClsGiocatoreDL Giocatore2 = new ClsGiocatoreDL(NomeGiocatore2, PartiteVinte2, 0);
@@ -53,45 +43,16 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             }
         }
 
-        private int TrovaPartiteVinteGiocatore(string NomeGiocatore)
-        {        
-            string NomeFile = "ListaGiocatori.txt";
-            StreamReader sr = new StreamReader(NomeFile);
-            while(!sr.EndOfStream)
+
+        private void Popolalb(List<string> nomiSimili)
+        {
+            lbNomiSimili.Items.Clear();
+            for (int i = 0; i < nomiSimili.Count; i++)
             {
-                string RigaLetta = sr.ReadLine();
-                if(RigaLetta != "")
-                {
-                    string[] PartiRiga = RigaLetta.Split(',');
-                    //PartiRiga[0] == NomeGiocatore
-                    //PartiRiga[1] == PartiteVinte
-                    if (PartiRiga[0] == NomeGiocatore)
-                    {
-
-                    }
-                    //Faccio un'altra prova stavolta tolgo gli spazi e rendo tutte le lettere grandi 
-                    //così da riconoscere un nome anche se non è stato esattamente riscritto come memorizzato
-                    else if (PartiRiga[0].ToUpper().Replace(" ", "") == NomeGiocatore.ToUpper().Replace(" ", ""))
-                    {
-                        DialogResult dr = MessageBox.Show("Forse intedenvi " + PartiRiga[0] + " ?", "Nome simile trovato", MessageBoxButtons.YesNo);
-                        if(dr == DialogResult.Yes)
-                        {
-
-                        }
-                        else
-                        {
-
-                        }
-                    }
-                    else
-                    {
-                        break;
-                    }
-                }
+                lbNomiSimili.Items.Add(nomiSimili[i]);
             }
-            sr.Close();
-            return 0;
         }
+
         /// <summary>
         ///la funzione calcola il numero minimo di modifiche necessarie per trasformare una parola in un'altra. Queste modifiche possono essere:
         ///eliminazione: Rimuovere un carattere dalla parola.
@@ -201,6 +162,45 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 
 
             return matriceDistanza[lunghezza1, lunghezza2];
+        }
+
+        private void tbGiocatore1_TextChanged(object sender, EventArgs e)
+        {
+            List<string> NomiSimili = new List<string>();
+            string NomeFile = "ListaGiocatori.txt";
+            StreamReader sr = new StreamReader(NomeFile);
+
+            while (!sr.EndOfStream)
+            {
+                string RigaLetta = sr.ReadLine();
+                if (RigaLetta != "")
+                {
+                    string[] PartiRiga = RigaLetta.Split(',');
+                    int Operazioni;
+                    string NomeLetto = PartiRiga[0];
+                    //PartiRiga[0] == NomeGiocatore
+                    //PartiRiga[1] == PartiteVinte
+                    Operazioni = CalcolaDistanza(tbGiocatore1.Text, NomeLetto);
+                    if (Operazioni <= 3)
+                    {
+                        NomiSimili.Add(NomeLetto);                        
+                    }
+                    Popolalb(NomiSimili);
+                }
+            }
+            sr.Close();
+        }
+
+        private void lbNomiSimili_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if(lbNomiSimili.SelectedIndices.Count == 1)
+            {
+                int NomeSelezionato = lbNomiSimili.SelectedIndex;
+                tbGiocatore1.Text = lbNomiSimili.Items[NomeSelezionato].ToString();
+
+            }
+            
+
         }
     }
 }
