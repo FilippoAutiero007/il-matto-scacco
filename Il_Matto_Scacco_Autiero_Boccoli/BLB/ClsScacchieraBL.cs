@@ -26,7 +26,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                     Panel pnl = new Panel()
                     {
                         Name = "Casella" + _LetteraColonna.ToString() + i.ToString(),
-                        Size = new Size(80, 80),
+                        Size = new Size(80, 80),                        
                         Location = new Point(10 + j * 80, 10 + i * 80)
                     };
                     if (_AlternanzaColonna)
