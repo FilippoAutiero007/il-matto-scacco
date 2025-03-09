@@ -23,11 +23,6 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             {
                 MossaPossibile = ClsPedoneBL.MossaDelPedonePossibile((ClsPedoneDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
             }
-<<<<<<< HEAD
-           
-
-            if(MossaPossibile)
-=======
             else if(PezzoDaMuovere is ClsCavalloDL)
             {
                 MossaPossibile = ClsCavalloBL.MossaDelCavalloPossibile((ClsCavalloDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
@@ -56,8 +51,8 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             {
                 MossaPossibile = ClsSoldatoBL.MossaDelSoldatoPossibile((ClsSoldatoDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
             }
+
             if (MossaPossibile)
->>>>>>> origin/main
             {
                 List<ClsCasellaDL> Path = Program.RestituisciPercorso(PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
                 bool MossaFinale;
@@ -79,6 +74,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 
                         }
                     }
+                    Casella.PezzoOspitato = null;
                 }
                 
                 Program.EseguiMossa(PosizioneDiPartenza, PosizioneDiArrivo, Giocatore, Scacchiera);

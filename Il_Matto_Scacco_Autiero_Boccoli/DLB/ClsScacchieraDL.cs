@@ -25,7 +25,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         {
             this.DimensioneX = DimensioneX;
             this.DimensioneY = DimensioneY;
-            Scacchiera = ClsScacchieraBL.CreaScacchiera(_dimensioneX, _dimensioneY);
+            Scacchiera = ClsScacchieraBL.CreaScacchieraClassica(_dimensioneX, _dimensioneY);
 
         }
     }

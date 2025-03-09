@@ -28,10 +28,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         {
             InitializeComponent();
             this.Partita = Partita;
-<<<<<<< HEAD
-=======
             TrunoDel = Program.eColore.Bianco;
->>>>>>> origin/main
             ListaPannelli = (ClsScacchieraBL.TrovaListaPannelliBianco(Partita.Scacchiera));
             CreaScachieraDiPanel(ListaPannelli);
             GeneraPezzi();
@@ -70,7 +67,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             PictureBox PictureBoxDaMuovere = (PictureBox)sender;
             Panel PannelloDiPartenza = (Panel)PictureBoxDaMuovere.Parent;
             string NomeCasella = PannelloDiPartenza.Name.Substring(7, 2); //Ad esempio A1, B6, H7 ecc..
-            PosizioneIniziale = Program.TrovaCasellaDaNome(NomeCasella, Partita.Scacchiera);
+            PosizioneIniziale = Program.TrovaCasellaDaNome(NomeCasella, Partita.Scacchiera); 
             
             if (PosizioneIniziale.PezzoOspitato.Colore == TrunoDel)
             {
@@ -101,11 +98,12 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                 //AzioneFatta = "Mossa";
                 PictureBox PictureBoxDaMuovere = (PictureBox)sender;
                 string TipoPezzo = PictureBoxDaMuovere.Tag.ToString();
-                ClsCasellaDL PosizioneFinale = null;
                 Panel PannelloSottoAlMouse;
                 Point PosizioneMouse = Control.MousePosition;
 
                 TrovaPannelloSottoIlMouse(PosizioneMouse, out PannelloSottoAlMouse);
+                string NomeCasella = PannelloSottoAlMouse.Name.Substring(7, 2); //Ad esempio A1, B6, H7 ecc..
+                ClsCasellaDL PosizioneFinale = Program.TrovaCasellaDaNome(NomeCasella, Partita.Scacchiera);
 
                 try
                 {
@@ -138,11 +136,10 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         private void CreaFilaPedoniBianchi()
         {
 
-            int _AppoggioChar;
             char _LetteraColonna = 'A';
             for (int i = 0; i < 8; i++)
             {
-                Panel pnl = (Panel)this.Controls["Casella" + _LetteraColonna.ToString() + "6"];
+                Panel pnl = (Panel)this.Controls["Casella" + _LetteraColonna.ToString() + "2"];
                 PictureBox pb = new PictureBox();
                 pb.Name = "PedoneBianco" + (i + 1).ToString();
                 pb.Tag = "Pedone";
@@ -150,27 +147,23 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                 pb.MouseUp += PictureBox_MouseUp;
                 pb.MouseDown += PictureBox_MouseDown;
                 pb.MouseMove += PictureBox_MouseMove;
-                pb.Location = pnl.Location;
-                pb.Image = Image.FromFile(Application.StartupPath + "\\PedoneBianco.png");
-                pb.BackColor = Color.Transparent;
-                this.Controls.Add(pb);
-                pb.Parent.Controls.Remove(pb);
+                //pb.Location = pnl.Location;
+                pb.Image = Properties.Resources.PedoneBianco;
+                //pb.BackColor = Color.Transparent;
+                //this.Controls.Add(pb);
+                //pb.Parent.Controls.Remove(pb);
                 pnl.Controls.Add(pb);
                 pb.Location = new Point(0, 0);
-                pb.BringToFront();
-                _AppoggioChar = Convert.ToInt32(_LetteraColonna);
-                _AppoggioChar++;
-                _LetteraColonna = Convert.ToChar(_AppoggioChar);
+                //pb.BringToFront();
+                _LetteraColonna++;
             }
         }
         private void CreaFilaPedoniNeri()
         {
-
-            int _AppoggioChar;
             char _LetteraColonna = 'A';
             for (int i = 0; i < 8; i++)
             {
-                Panel pnl = (Panel)this.Controls["Casella" + _LetteraColonna.ToString() + "1"];
+                Panel pnl = (Panel)this.Controls["Casella" + _LetteraColonna.ToString() + "7"];
                 PictureBox pb = new PictureBox();
                 pb.Name = "PedoneNero" + (i + 1).ToString();
                 pb.Tag = "Pedone";
@@ -179,16 +172,14 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                 pb.MouseDown += PictureBox_MouseDown;
                 pb.MouseMove += PictureBox_MouseMove;
                 pb.Location = pnl.Location;
-                pb.Image = Image.FromFile(Application.StartupPath + "\\PedoneNero.png");
+                pb.Image = Properties.Resources.PedoneNero;
                 pb.BackColor = Color.Transparent;
                 this.Controls.Add(pb);
                 pb.Parent.Controls.Remove(pb);
                 pnl.Controls.Add(pb);
                 pb.Location = new Point(0, 0);
                 pb.BringToFront();
-                _AppoggioChar = Convert.ToInt32(_LetteraColonna);
-                _AppoggioChar++;
-                _LetteraColonna = Convert.ToChar(_AppoggioChar);
+                _LetteraColonna++;
             }
         }
         private void CreaTorri()
@@ -208,12 +199,12 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                     if (Nero)
                     {
                         pb.Name = "TorreNera" + (i + 1).ToString();
-                        pb.Image = Image.FromFile(Application.StartupPath + "\\TorreNera.png");
+                        pb.Image = Properties.Resources.TorreNera;
                     }
                     else
                     {
                         pb.Name = "TorreBianca" + (i + 1).ToString();
-                        pb.Image = Image.FromFile(Application.StartupPath + "\\TorreBianca.png");
+                        pb.Image = Properties.Resources.TorreBinca;
                     }
                     pb.Size = new Size(80, 80);
                     pb.Tag = "Torre";
@@ -252,12 +243,12 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                     if (Nero)
                     {
                         pb.Name = "CavalloNero" + (i + 1).ToString();
-                        pb.Image = Image.FromFile(Application.StartupPath + "\\CavalloNero.png");
+                        pb.Image = Properties.Resources.CavalloNero;
                     }
                     else
                     {
                         pb.Name = "CavalloBianco" + (i + 1).ToString();
-                        pb.Image = Image.FromFile(Application.StartupPath + "\\CavalloBianco.png");
+                        pb.Image = Properties.Resources.CavalloBianco;
                     }
                     pb.Size = new Size(80, 80);
                     pb.Tag = "Cavallo";
@@ -292,12 +283,12 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                 if (Nero)
                 {
                     pb.Name = "ReNero";
-                    pb.Image = Image.FromFile(Application.StartupPath + "\\ReNero.png");
+                    pb.Image = Properties.Resources.ReNero;
                 }
                 else
                 {
                     pb.Name = "ReBianco";
-                    pb.Image = Image.FromFile(Application.StartupPath + "\\ReBianco.png");
+                    pb.Image = Properties.Resources.ReBianco;
                 }
                 pb.Size = new Size(80, 80);
                 pb.Tag = "Re";
@@ -330,12 +321,12 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                 if (Nero)
                 {
                     pb.Name = "ReginaNera";
-                    pb.Image = Image.FromFile(Application.StartupPath + "\\ReginaNera.png");
+                    pb.Image = Properties.Resources.ReginaNera;
                 }
                 else
                 {
                     pb.Name = "ReginaBianca";
-                    pb.Image = Image.FromFile(Application.StartupPath + "\\ReginaBianca.png");
+                    pb.Image = Properties.Resources.ReginaBianca;
                 }
                 pb.Size = new Size(80, 80);
                 pb.Tag = "Regina";
@@ -370,12 +361,12 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                     if (Nero)
                     {
                         pb.Name = "AlfiereNero" + (i + 1).ToString();
-                        pb.Image = Image.FromFile(Application.StartupPath + "\\AlfiereNero.png");
+                        pb.Image = Properties.Resources.AlfiereNero;
                     }
                     else
                     {
                         pb.Name = "AlfiereBianco" + (i + 1).ToString();
-                        pb.Image = Image.FromFile(Application.StartupPath + "\\AlfiereBianco.png");
+                        pb.Image = Properties.Resources.AlfiereBianco;
                     }
                     pb.Size = new Size(80, 80);
                     pb.Tag = "Alfiere";

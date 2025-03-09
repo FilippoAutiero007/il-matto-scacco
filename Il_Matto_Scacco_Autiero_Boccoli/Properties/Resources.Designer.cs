@@ -63,9 +63,49 @@ namespace Il_Matto_Scacco_Autiero_Boccoli.Properties {
         /// <summary>
         ///   Cerca una risorsa localizzata di tipo System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap AlfiereBianco {
+            get {
+                object obj = ResourceManager.GetObject("AlfiereBianco", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Cerca una risorsa localizzata di tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap AlfiereNero {
+            get {
+                object obj = ResourceManager.GetObject("AlfiereNero", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Cerca una risorsa localizzata di tipo System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Armadietto {
             get {
                 object obj = ResourceManager.GetObject("Armadietto", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Cerca una risorsa localizzata di tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap CavalloBianco {
+            get {
+                object obj = ResourceManager.GetObject("CavalloBianco", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Cerca una risorsa localizzata di tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap CavalloNero {
+            get {
+                object obj = ResourceManager.GetObject("CavalloNero", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -173,6 +213,26 @@ namespace Il_Matto_Scacco_Autiero_Boccoli.Properties {
         /// <summary>
         ///   Cerca una risorsa localizzata di tipo System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap PedoneBianco {
+            get {
+                object obj = ResourceManager.GetObject("PedoneBianco", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Cerca una risorsa localizzata di tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap PedoneNero {
+            get {
+                object obj = ResourceManager.GetObject("PedoneNero", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Cerca una risorsa localizzata di tipo System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Pomozione {
             get {
                 object obj = ResourceManager.GetObject("Pomozione", resourceCulture);
@@ -183,9 +243,49 @@ namespace Il_Matto_Scacco_Autiero_Boccoli.Properties {
         /// <summary>
         ///   Cerca una risorsa localizzata di tipo System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap ReBianco {
+            get {
+                object obj = ResourceManager.GetObject("ReBianco", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Cerca una risorsa localizzata di tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap ReginaBianca {
+            get {
+                object obj = ResourceManager.GetObject("ReginaBianca", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Cerca una risorsa localizzata di tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap ReginaNera {
+            get {
+                object obj = ResourceManager.GetObject("ReginaNera", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Cerca una risorsa localizzata di tipo System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Regole {
             get {
                 object obj = ResourceManager.GetObject("Regole", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Cerca una risorsa localizzata di tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap ReNero {
+            get {
+                object obj = ResourceManager.GetObject("ReNero", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -236,6 +336,26 @@ namespace Il_Matto_Scacco_Autiero_Boccoli.Properties {
         internal static System.Drawing.Bitmap ScacchieraVerde {
             get {
                 object obj = ResourceManager.GetObject("ScacchieraVerde", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Cerca una risorsa localizzata di tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap TorreBinca {
+            get {
+                object obj = ResourceManager.GetObject("TorreBinca", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Cerca una risorsa localizzata di tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap TorreNera {
+            get {
+                object obj = ResourceManager.GetObject("TorreNera", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
