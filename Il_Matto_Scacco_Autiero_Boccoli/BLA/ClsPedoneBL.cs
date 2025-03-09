@@ -23,7 +23,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 
             if (Colonna == NuovaColonna) //Il pedone si sta spostando verticalmente
             {
-                int DifferenzaRiga = Posizione.Riga.CompareTo(NuovaPosizione.Riga);
+                int DifferenzaRiga = NuovaPosizione.Riga.CompareTo(Posizione.Riga);
                 if (DifferenzaRiga == Spostameto)
                 {
                     if (NuovaPosizione.Riga == Posizione.Riga + (Spostameto * 2))

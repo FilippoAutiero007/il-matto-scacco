@@ -9,56 +9,65 @@ using System.Drawing;
 namespace Il_Matto_Scacco_Autiero_Boccoli
 {
     static class ClsScacchieraBL
-    {
+    {        
         internal static List<Panel> TrovaListaPannelliBianco(ClsScacchieraDL Scacchiera)
         {
             List<Panel> ListaPannelli = new List<Panel>();
-            char _LetteraColonna = 'A';
-            int DimesioneX = Scacchiera.DimensioneX;
+            int DimensioneX = Scacchiera.DimensioneX;
             int DimensioneY = Scacchiera.DimensioneY;
-            bool _AlternanzaColonna = false;
-            bool _AlternanzaRiga = true;
-            
-            for (int i = 0; i < DimesioneX; i++)//Ciclo riga
+            char LetteraColonna = 'A';
+            int NumeroRiga;
+            bool AlternanzaRiga;
+            bool AlternanzaColonna = true;
+
+            for (int i = 0; i < DimensioneX; i++)
             {
-                for (int j = 0; j < DimensioneY; j++)//Ciclo colonna
+                NumeroRiga = DimensioneY;
+                AlternanzaRiga = AlternanzaColonna ? false : true;
+                AlternanzaColonna = !AlternanzaColonna;
+                for (int j = 0; j < DimensioneY; j++)
                 {
                     Panel pnl = new Panel()
                     {
-                        Name = "Casella" + _LetteraColonna.ToString() + i.ToString(),
-                        Size = new Size(80, 80),                        
-                        Location = new Point(10 + j * 80, 10 + i * 80)
+                        Name = "Casella" + LetteraColonna.ToString() + NumeroRiga.ToString(),
+                        Size = new Size(80, 80),
+                        Location = new Point(10 + i * 80, 10 + j * 80),
+                        BackColor = AlternanzaRiga ? Color.Black : Color.White,
                     };
-                    if (_AlternanzaColonna)
-                    {
-                        pnl.BackColor = Color.Black;
-                        _AlternanzaColonna = false;
-                    }
-                    else
-                    {
-                        pnl.BackColor = Color.White;
-                        _AlternanzaColonna = true;
-                    }
-                    ListaPannelli.Add(pnl);
-                    _LetteraColonna++;
-                }
-                _LetteraColonna = 'A';
-                if (_AlternanzaRiga)
-                {
-                    _AlternanzaColonna = true;
-                    _AlternanzaRiga = false;
-                }
-                else
-                {
-                    _AlternanzaRiga = true;
-                    _AlternanzaColonna = false;
-                }
+                    NumeroRiga--;
+                    AlternanzaRiga = !AlternanzaRiga;
 
+                    ListaPannelli.Add(pnl);
+                }
+                LetteraColonna++;
             }
+
             return ListaPannelli;
         }
 
-        internal static ClsCasellaDL[,] CreaScacchiera(int dimensioneX, int dimensioneY)
+        internal static ClsCasellaDL[,] CreaScacchieraClassica(int dimensioneX, int dimensioneY)
+        {
+            ClsCasellaDL[,] Scacchiera = CreaScacchieraCaselle(dimensioneX, dimensioneY);
+
+            AggiungiPedoni(ref Scacchiera);
+
+            return Scacchiera;
+        }
+
+        private static void AggiungiPedoni(ref ClsCasellaDL[,] scacchiera)
+        {
+            for (int i = 1; i < 8; i += 5)
+            {
+                Program.eColore ColorePedone = Program.eColore.Bianco;
+                for (int j = 0; j < 8; j++)
+                {
+                    scacchiera[i, j].PezzoOspitato = new ClsPedoneDL(true, ColorePedone);
+                }
+                ColorePedone = Program.eColore.Nero;
+            }
+        }
+
+        private static ClsCasellaDL[,] CreaScacchieraCaselle(int dimensioneX, int dimensioneY)
         {
             bool AlternanzaColonna = false;
             Program.eColore ColoreCasella;
@@ -70,14 +79,13 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                 for (int j = 0; j < dimensioneY; j++)
                 {
                     string Posizione = Program.ComponiPosizione(i, j);
-                    Scacchiera[i, j] = new ClsCasellaDL(i, j, Posizione,Program.eTipoCasella.Normale, ColoreCasella);
+                    Scacchiera[i, j] = new ClsCasellaDL(i, j, Posizione, Program.eTipoCasella.Normale, ColoreCasella);
                     ColoreCasella = ColoreCasella == Program.eColore.Nero ? Program.eColore.Bianco : Program.eColore.Nero; //Inverto il colore della casella
                 }
             }
+
             return Scacchiera;
         }
-
-
 
         internal static List<Panel> TrovaListaPannelliNero(ClsScacchieraDL Scacchiera)
         {

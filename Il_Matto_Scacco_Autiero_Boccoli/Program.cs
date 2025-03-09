@@ -172,14 +172,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             }
         }
 
-<<<<<<< HEAD
-      
-
-      
-=======
->>>>>>> origin/main
-
-        public static bool DentroLaScacchiera(string Posizione )
+        public static bool DentroLaScacchiera(string Posizione)
         {
             TrovaPosizioniInArray(Posizione, out int RigaArray, out int ColonnaArray);
             ScomponiPosizione(Posizione, out char Colonna, out int Riga);

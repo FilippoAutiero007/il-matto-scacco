@@ -272,5 +272,41 @@
   <ItemGroup>
     <None Include="Resources\Impostazioni.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\TorreBinca.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\TorreNera.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\CavalloNero.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\CavalloBianco.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\AlfiereBianco.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\AlfiereNero.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\PedoneBianco.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\PedoneNero.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ReBianco.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ReNero.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ReginaNera.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ReginaBianca.PNG" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
