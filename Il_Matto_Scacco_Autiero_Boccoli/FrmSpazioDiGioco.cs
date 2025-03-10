@@ -108,13 +108,25 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                 try
                 {
                     ClsGiocatoreBL.Mossa(PosizioneIniziale, PosizioneFinale, Partita.Giocatore1, Partita.Scacchiera);
+                    TrunoDel = TrunoDel == Program.eColore.Nero ? Program.eColore.Bianco : Program.eColore.Nero; 
+                    SpostaPictureBox(PictureBoxDaMuovere, PannelloSottoAlMouse);
                 }
                 catch (Exception ex)
                 {
-                    
+                    //Rimetto la PictureBox al suo posto
+                    Panel PannelloDiPartenza = (Panel)Controls["Casella" + PosizioneIniziale.Posizione];
+                    PannelloDiPartenza.Controls.Add(PictureBoxDaMuovere);
+                    PictureBoxDaMuovere.Location = new Point(0, 0);
                 }
                 
             }
+        }
+        public static void SpostaPictureBox(PictureBox PictureBoxDaMuovere, Panel PannelloDoveInserireLaPictureBox)
+        {
+            PictureBoxDaMuovere.Parent.Controls.Remove(PictureBoxDaMuovere);
+            PannelloDoveInserireLaPictureBox.Controls.Add(PictureBoxDaMuovere);
+            PictureBoxDaMuovere.BringToFront();
+            PictureBoxDaMuovere.Location = new Point(0, 0);
         }
         private ClsCasellaDL TrovaPannelloSottoIlMouse(Point PosizioneMouse, out Panel pannelloSottoMouse)
         {

@@ -114,7 +114,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 
         internal static void EseguiMossa(ClsCasellaDL PosizioneDiPartenza, ClsCasellaDL PosizioneDiArrivo, ClsGiocatoreDL Giocatore, ClsScacchieraDL Scacchiera)
         {
-            PosizioneDiPartenza.PezzoOspitato = PosizioneDiArrivo.PezzoOspitato;
+            PosizioneDiArrivo.PezzoOspitato = PosizioneDiPartenza.PezzoOspitato;
             SalvaSuFile(PosizioneDiPartenza,PosizioneDiArrivo,Giocatore,Scacchiera);
         }
 
@@ -139,6 +139,8 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 
             return Path; 
         }
+
+
 
         public static eTraiettoria TrovaTraiettoria(string PosizionePartenza, string PosizioneArrivo)
         {

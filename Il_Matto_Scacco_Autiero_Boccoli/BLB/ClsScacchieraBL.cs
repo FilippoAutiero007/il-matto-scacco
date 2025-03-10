@@ -57,24 +57,26 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         }
 
 
-        private static void AggiungiAlfieri(ref ClsCasellaDL[,] scacchiera)// da rivedere colori sbagliati 
+        private static void AggiungiAlfieri(ref ClsCasellaDL[,] scacchiera)
         {
+            Program.eColore ColoreAlfiere = Program.eColore.Bianco;
+
             for (int i = 0; i < 10; i = i += 7)
             {
-                Program.eColore ColoreAlfiere = Program.eColore.Bianco;
                 for (int j = 2; j < 7; j = j += 3)
                 {
-                    scacchiera[i, j].PezzoOspitato = new ClsCavalloDL(true, ColoreAlfiere);
+                    scacchiera[i, j].PezzoOspitato = new ClsAlfiereDL(true, ColoreAlfiere);
                 }
                 ColoreAlfiere = Program.eColore.Nero;
             }
         }
 
-        private static void AggiungiCavalli(ref ClsCasellaDL[,] scacchiera)// da rivedere colori sbagliati 
+        private static void AggiungiCavalli(ref ClsCasellaDL[,] scacchiera)
         {
+            Program.eColore ColoreCavallo = Program.eColore.Bianco;
+
             for (int i = 0; i < 10; i = i += 7)
             {
-                Program.eColore ColoreCavallo = Program.eColore.Bianco;
                 for (int j = 1; j < 7; j = j += 5)
                 {
                     scacchiera[i, j].PezzoOspitato = new ClsCavalloDL(true, ColoreCavallo);
@@ -83,7 +85,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             }
         }
 
-        private static void AggiungiTorri(ref ClsCasellaDL[,] scacchiera)// da rivedere colori sbagliati 
+        private static void AggiungiTorri(ref ClsCasellaDL[,] scacchiera)
         {
             for (int i = 0; i < 10; i = i += 7)
             {
@@ -98,9 +100,9 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 
         private static void AggiungiPedoni(ref ClsCasellaDL[,] scacchiera)
         {
+            Program.eColore ColorePedone = Program.eColore.Bianco;
             for (int i = 1; i < 8; i += 5)
             {
-                Program.eColore ColorePedone = Program.eColore.Bianco;
                 for (int j = 0; j < 8; j++)
                 {
                     scacchiera[i, j].PezzoOspitato = new ClsPedoneDL(true, ColorePedone);
