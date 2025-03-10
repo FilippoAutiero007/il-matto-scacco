@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Drawing;
+using System.IO;
 
 namespace Il_Matto_Scacco_Autiero_Boccoli
 {
@@ -88,7 +90,10 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                     break;
             }
         }
-
+        public static void SalvaSuFile(ClsCasellaDL PosizioneDiPartenza, ClsCasellaDL PosizioneDiArrivo, ClsGiocatoreDL Giocatore, ClsScacchieraDL Scacchiera)
+        {
+            // da fare 
+        }
         static public void ScomponiPosizione(string Posizione, out char Colonna, out int Riga)
         {
             Riga = Convert.ToInt32(Posizione.Substring(1, 1));
@@ -109,7 +114,8 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 
         internal static void EseguiMossa(ClsCasellaDL PosizioneDiPartenza, ClsCasellaDL PosizioneDiArrivo, ClsGiocatoreDL Giocatore, ClsScacchieraDL Scacchiera)
         {
-
+            PosizioneDiPartenza.PezzoOspitato = PosizioneDiArrivo.PezzoOspitato;
+            SalvaSuFile(PosizioneDiPartenza,PosizioneDiArrivo,Giocatore,Scacchiera);
         }
 
         internal static List<ClsCasellaDL> RestituisciPercorso(ClsCasellaDL CasellaPatenza, ClsCasellaDL CasellaArrivo, ClsScacchieraDL Scacchiera)

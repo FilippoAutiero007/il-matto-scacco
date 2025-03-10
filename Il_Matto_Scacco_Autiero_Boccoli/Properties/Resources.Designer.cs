@@ -123,6 +123,16 @@ namespace Il_Matto_Scacco_Autiero_Boccoli.Properties {
         /// <summary>
         ///   Cerca una risorsa localizzata di tipo System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap gewt__60_x_40_px_ {
+            get {
+                object obj = ResourceManager.GetObject("gewt (60 x 40 px)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Cerca una risorsa localizzata di tipo System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Impostazioni {
             get {
                 object obj = ResourceManager.GetObject("Impostazioni", resourceCulture);

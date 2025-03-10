@@ -36,40 +36,38 @@
             this.lbNomiSimili = new System.Windows.Forms.ListBox();
             this.tbGiocatore2 = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // btCarica
             // 
             this.btCarica.DialogResult = System.Windows.Forms.DialogResult.Retry;
-            this.btCarica.Location = new System.Drawing.Point(1532, 335);
-            this.btCarica.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.btCarica.Location = new System.Drawing.Point(39, 222);
             this.btCarica.Name = "btCarica";
-            this.btCarica.Size = new System.Drawing.Size(320, 102);
+            this.btCarica.Size = new System.Drawing.Size(160, 53);
             this.btCarica.TabIndex = 13;
-            this.btCarica.Text = "CARICA";
+            this.btCarica.Text = "CARICA VECCHIA PARTITA";
             this.btCarica.UseVisualStyleBackColor = true;
             // 
             // btsalva
             // 
             this.btsalva.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.btsalva.Location = new System.Drawing.Point(472, 460);
-            this.btsalva.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.btsalva.Location = new System.Drawing.Point(235, 222);
             this.btsalva.Name = "btsalva";
-            this.btsalva.Size = new System.Drawing.Size(320, 102);
+            this.btsalva.Size = new System.Drawing.Size(160, 53);
             this.btsalva.TabIndex = 12;
-            this.btsalva.Text = "SALVA";
+            this.btsalva.Text = "SALVA NOMI";
             this.btsalva.UseVisualStyleBackColor = true;
             this.btsalva.Click += new System.EventHandler(this.btsalva_Click);
             // 
             // btAnnulla
             // 
+            this.btAnnulla.BackgroundImage = global::Il_Matto_Scacco_Autiero_Boccoli.Properties.Resources.gewt__60_x_40_px_;
             this.btAnnulla.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btAnnulla.Location = new System.Drawing.Point(98, 460);
-            this.btAnnulla.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.btAnnulla.Location = new System.Drawing.Point(12, 21);
             this.btAnnulla.Name = "btAnnulla";
-            this.btAnnulla.Size = new System.Drawing.Size(320, 102);
+            this.btAnnulla.Size = new System.Drawing.Size(60, 40);
             this.btAnnulla.TabIndex = 11;
-            this.btAnnulla.Text = "ANNULLA";
             this.btAnnulla.UseVisualStyleBackColor = true;
             // 
             // label1
@@ -78,19 +76,17 @@
             this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(110, 210);
-            this.label1.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label1.Location = new System.Drawing.Point(55, 109);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(307, 48);
+            this.label1.Size = new System.Drawing.Size(154, 25);
             this.label1.TabIndex = 8;
             this.label1.Text = "GIOCATORE 1";
             // 
             // tbGiocatore1
             // 
-            this.tbGiocatore1.Location = new System.Drawing.Point(430, 210);
-            this.tbGiocatore1.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.tbGiocatore1.Location = new System.Drawing.Point(224, 114);
             this.tbGiocatore1.Name = "tbGiocatore1";
-            this.tbGiocatore1.Size = new System.Drawing.Size(196, 31);
+            this.tbGiocatore1.Size = new System.Drawing.Size(100, 20);
             this.tbGiocatore1.TabIndex = 7;
             this.tbGiocatore1.Text = "Filippo";
             this.tbGiocatore1.TextChanged += new System.EventHandler(this.tbGiocatore1_TextChanged);
@@ -98,20 +94,17 @@
             // lbNomiSimili
             // 
             this.lbNomiSimili.FormattingEnabled = true;
-            this.lbNomiSimili.ItemHeight = 25;
-            this.lbNomiSimili.Location = new System.Drawing.Point(878, 169);
-            this.lbNomiSimili.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.lbNomiSimili.Location = new System.Drawing.Point(447, 109);
             this.lbNomiSimili.Name = "lbNomiSimili";
-            this.lbNomiSimili.Size = new System.Drawing.Size(278, 354);
+            this.lbNomiSimili.Size = new System.Drawing.Size(141, 147);
             this.lbNomiSimili.TabIndex = 14;
             this.lbNomiSimili.SelectedIndexChanged += new System.EventHandler(this.lbNomiSimili_SelectedIndexChanged);
             // 
             // tbGiocatore2
             // 
-            this.tbGiocatore2.Location = new System.Drawing.Point(1012, 210);
-            this.tbGiocatore2.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.tbGiocatore2.Location = new System.Drawing.Point(224, 169);
             this.tbGiocatore2.Name = "tbGiocatore2";
-            this.tbGiocatore2.Size = new System.Drawing.Size(196, 31);
+            this.tbGiocatore2.Size = new System.Drawing.Size(100, 20);
             this.tbGiocatore2.TabIndex = 9;
             this.tbGiocatore2.Text = "Filippo";
             // 
@@ -121,19 +114,31 @@
             this.label2.BackColor = System.Drawing.Color.Transparent;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.ForeColor = System.Drawing.Color.White;
-            this.label2.Location = new System.Drawing.Point(692, 200);
-            this.label2.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label2.Location = new System.Drawing.Point(55, 163);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(307, 48);
+            this.label2.Size = new System.Drawing.Size(154, 25);
             this.label2.TabIndex = 10;
             this.label2.Text = "GIOCATORE 2";
             // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.BackColor = System.Drawing.Color.Transparent;
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.ForeColor = System.Drawing.Color.White;
+            this.label3.Location = new System.Drawing.Point(443, 86);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(145, 20);
+            this.label3.TabIndex = 15;
+            this.label3.Text = "NOMI SUGGERITI";
+            // 
             // FrmInserisciNomi
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = global::Il_Matto_Scacco_Autiero_Boccoli.Properties.Resources.InserireNomi;
-            this.ClientSize = new System.Drawing.Size(1906, 812);
+            this.ClientSize = new System.Drawing.Size(697, 298);
+            this.Controls.Add(this.label3);
             this.Controls.Add(this.lbNomiSimili);
             this.Controls.Add(this.btCarica);
             this.Controls.Add(this.btsalva);
@@ -143,7 +148,6 @@
             this.Controls.Add(this.label1);
             this.Controls.Add(this.tbGiocatore1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
-            this.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.Name = "FrmInserisciNomi";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.ResumeLayout(false);
@@ -161,5 +165,6 @@
         private System.Windows.Forms.ListBox lbNomiSimili;
         private System.Windows.Forms.TextBox tbGiocatore2;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label label3;
     }
 }

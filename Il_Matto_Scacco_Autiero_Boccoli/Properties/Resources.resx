@@ -118,29 +118,23 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="InserireNomi" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\InserireNomi.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="ModalitaClassica1" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ModalitaClassica1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="MenuRe" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\MenuRe.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Vittoria" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Vittoria.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="ModalitaClassica11" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\ModalitaClassica11.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Impostazioni" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Impostazioni.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="InserireNomi" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\InserireNomi.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="CavalloBianco" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\CavalloBianco.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="TorreBinca" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\TorreBinca.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="ScacchieraDefault" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ScacchieraDefault.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="ModalitaClassica1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ModalitaClassica1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Pomozione" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Pomozione.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="PedoneNero" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\PedoneNero.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="ScacchieraVerde" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\ScacchieraVerde.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -148,44 +142,11 @@
   <data name="Armadietto" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Armadietto.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Classifica" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Classifica.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="ReBianco" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ReBianco.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="TorreNera" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\TorreNera.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="TorreBinca" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\TorreBinca.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="ModalitaTempo1" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ModalitaTempo1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="ModalitaDinamica3" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ModalitaDinamica3.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="CavalloNero" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\CavalloNero.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="ScacchieraBlu" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ScacchieraBlu.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="ModalitaInnovativa1" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ModalitaInnovativa1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Vittoria" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Vittoria.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Regole" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Regole.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="ScacchieraDefault1" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ScacchieraDefault1.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="ScacchieraRossa" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ScacchieraRossa.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="ModalitaDiGioco" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ModalitaDiGioco.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="AlfiereBianco" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\AlfiereBianco.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -193,22 +154,64 @@
   <data name="AlfiereNero" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\AlfiereNero.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="ReginaBianca" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ReginaBianca.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="MenuRe" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\MenuRe.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ScacchieraDefault" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ScacchieraDefault.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="CavalloBianco" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\CavalloBianco.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ScacchieraBlu" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ScacchieraBlu.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ScacchieraDefault1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ScacchieraDefault1.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Regole" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Regole.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Pomozione" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Pomozione.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="PedoneBianco" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\PedoneBianco.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="PedoneNero" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\PedoneNero.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="ModalitaDinamica3" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ModalitaDinamica3.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="ReBianco" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ReBianco.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="ReNero" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ReNero.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="ModalitaTempo1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ModalitaTempo1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="ReginaNera" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\ReginaNera.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="ReginaBianca" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ReginaBianca.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Impostazioni" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Impostazioni.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ScacchieraRossa" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ScacchieraRossa.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="CavalloNero" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\CavalloNero.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ModalitaInnovativa1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ModalitaInnovativa1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ReNero" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ReNero.PNG;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ModalitaDiGioco" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ModalitaDiGioco.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Classifica" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Classifica.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="gewt (60 x 40 px)" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\gewt (60 x 40 px).png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>

@@ -308,5 +308,8 @@
   <ItemGroup>
     <None Include="Resources\ReginaBianca.PNG" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\gewt %2860 x 40 px%29.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

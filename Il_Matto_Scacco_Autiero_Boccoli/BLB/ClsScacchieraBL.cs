@@ -50,8 +50,50 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             ClsCasellaDL[,] Scacchiera = CreaScacchieraCaselle(dimensioneX, dimensioneY);
 
             AggiungiPedoni(ref Scacchiera);
-
+            AggiungiTorri(ref Scacchiera);
+            AggiungiCavalli(ref Scacchiera);
+            AggiungiAlfieri(ref Scacchiera);
             return Scacchiera;
+        }
+
+
+        private static void AggiungiAlfieri(ref ClsCasellaDL[,] scacchiera)// da rivedere colori sbagliati 
+        {
+            for (int i = 0; i < 10; i = i += 7)
+            {
+                Program.eColore ColoreAlfiere = Program.eColore.Bianco;
+                for (int j = 2; j < 7; j = j += 3)
+                {
+                    scacchiera[i, j].PezzoOspitato = new ClsCavalloDL(true, ColoreAlfiere);
+                }
+                ColoreAlfiere = Program.eColore.Nero;
+            }
+        }
+
+        private static void AggiungiCavalli(ref ClsCasellaDL[,] scacchiera)// da rivedere colori sbagliati 
+        {
+            for (int i = 0; i < 10; i = i += 7)
+            {
+                Program.eColore ColoreCavallo = Program.eColore.Bianco;
+                for (int j = 1; j < 7; j = j += 5)
+                {
+                    scacchiera[i, j].PezzoOspitato = new ClsCavalloDL(true, ColoreCavallo);
+                }
+                ColoreCavallo = Program.eColore.Nero;
+            }
+        }
+
+        private static void AggiungiTorri(ref ClsCasellaDL[,] scacchiera)// da rivedere colori sbagliati 
+        {
+            for (int i = 0; i < 10; i = i += 7)
+            {
+                Program.eColore ColoreTorre = Program.eColore.Bianco;
+                for (int j = 0; j < 8; j = j += 7)
+                {
+                    scacchiera[i, j].PezzoOspitato = new ClsTorreDL(true, ColoreTorre);
+                }
+                ColoreTorre = Program.eColore.Nero;
+            }
         }
 
         private static void AggiungiPedoni(ref ClsCasellaDL[,] scacchiera)
