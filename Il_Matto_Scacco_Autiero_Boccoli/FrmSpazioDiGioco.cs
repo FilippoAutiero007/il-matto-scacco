@@ -37,19 +37,14 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         //Funzione che crea tutte le PictureBox dei pezzi
         private void GeneraPezzi()
         {
-            CreaFilaPedoniBianchi();
-            CreaFilaPedoniNeri();
-            CreaTorri();
+            CreaPedoni();
             CreaCavalli();
-            CreaRegina();
             CreaAlfieri();
+            CreaRegine();
+            CreaTorri();
+            CreaRe();
         }
 
-        static public void TrovaPosizioniInArray(string Par_Posizione, out int Riga, out int Colonna)
-        {
-            Riga = Convert.ToInt32(Par_Posizione.Substring(1, 1)) - 1;
-            Colonna = Convert.ToChar(Par_Posizione.Substring(0, 1)) - 65;
-        }
         private void CreaScachieraDiPanel(List<Panel> ListaPanneli)
         {
             foreach (Panel panel in ListaPanneli)
@@ -121,10 +116,14 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                 
             }
         }
-        public static void SpostaPictureBox(PictureBox PictureBoxDaMuovere, Panel PannelloDoveInserireLaPictureBox)
+        public static void SpostaPictureBox(PictureBox PictureBoxDaMuovere, Panel PannelloDestinazione)
         {
+            //Se nella destinazione c'era un'altra PictureBox la rimuovo
+            if (PannelloDestinazione.Controls.Count > 0)
+                PannelloDestinazione.Controls.RemoveAt(0);
+
             PictureBoxDaMuovere.Parent.Controls.Remove(PictureBoxDaMuovere);
-            PannelloDoveInserireLaPictureBox.Controls.Add(PictureBoxDaMuovere);
+            PannelloDestinazione.Controls.Add(PictureBoxDaMuovere);
             PictureBoxDaMuovere.BringToFront();
             PictureBoxDaMuovere.Location = new Point(0, 0);
         }
@@ -145,261 +144,171 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         #endregion
 
         #region METODI_GENERAZIONE_PICTURE_BOX_PEZZI
-        private void CreaFilaPedoniBianchi()
+        private void CreaPedoni()
         {
 
-            char _LetteraColonna = 'A';
-            for (int i = 0; i < 8; i++)
-            {
-                Panel pnl = (Panel)this.Controls["Casella" + _LetteraColonna.ToString() + "2"];
-                PictureBox pb = new PictureBox();
-                pb.Name = "PedoneBianco" + (i + 1).ToString();
-                pb.Tag = "Pedone";
-                pb.Size = new Size(80, 80);
-                pb.MouseUp += PictureBox_MouseUp;
-                pb.MouseDown += PictureBox_MouseDown;
-                pb.MouseMove += PictureBox_MouseMove;
-                //pb.Location = pnl.Location;
-                pb.Image = Properties.Resources.PedoneBianco;
-                //pb.BackColor = Color.Transparent;
-                //this.Controls.Add(pb);
-                //pb.Parent.Controls.Remove(pb);
-                pnl.Controls.Add(pb);
-                pb.Location = new Point(0, 0);
-                //pb.BringToFront();
-                _LetteraColonna++;
-            }
-        }
-        private void CreaFilaPedoniNeri()
-        {
-            char _LetteraColonna = 'A';
-            for (int i = 0; i < 8; i++)
-            {
-                Panel pnl = (Panel)this.Controls["Casella" + _LetteraColonna.ToString() + "7"];
-                PictureBox pb = new PictureBox();
-                pb.Name = "PedoneNero" + (i + 1).ToString();
-                pb.Tag = "Pedone";
-                pb.Size = new Size(80, 80);
-                pb.MouseUp += PictureBox_MouseUp;
-                pb.MouseDown += PictureBox_MouseDown;
-                pb.MouseMove += PictureBox_MouseMove;
-                pb.Location = pnl.Location;
-                pb.Image = Properties.Resources.PedoneNero;
-                pb.BackColor = Color.Transparent;
-                this.Controls.Add(pb);
-                pb.Parent.Controls.Remove(pb);
-                pnl.Controls.Add(pb);
-                pb.Location = new Point(0, 0);
-                pb.BringToFront();
-                _LetteraColonna++;
-            }
-        }
-        private void CreaTorri()
-        {
-            int _AppoggioChar;
-            char _LetteraColonna = 'A';
-            bool Nero = false;
-            //Creo le 4 Torri
-            for (int j = 1; j < 10; j = j + 7)
+            char _LetteraColonna;
+            for (int i = 2; i < 8; i += 5)
             {
                 _LetteraColonna = 'A';
-                for (int i = 0; i < 2; i++)
+                for (int j = 0; j < 8; j++)
                 {
-                    //Creo una Torre
-                    Panel pnl = (Panel)this.Controls["Casella" + _LetteraColonna.ToString() + j.ToString()];
-                    PictureBox pb = new PictureBox();
-                    if (Nero)
+                    Panel pnl = (Panel)this.Controls["Casella" + _LetteraColonna.ToString() + i.ToString()];
+                    PictureBox pb = new PictureBox()
                     {
-                        pb.Name = "TorreNera" + (i + 1).ToString();
-                        pb.Image = Properties.Resources.TorreNera;
-                    }
-                    else
-                    {
-                        pb.Name = "TorreBianca" + (i + 1).ToString();
-                        pb.Image = Properties.Resources.TorreBinca;
-                    }
-                    pb.Size = new Size(80, 80);
-                    pb.Tag = "Torre";
-                    pb.MouseUp += PictureBox_MouseUp;
-                    pb.MouseDown += PictureBox_MouseDown;
-                    pb.MouseMove += PictureBox_MouseMove;
-                    pb.Location = pnl.Location;
-                    pb.BackColor = Color.Transparent;
-                    this.Controls.Add(pb);
-                    pb.Parent.Controls.Remove(pb);
+                        Name = "PedoneB" + (j + 1).ToString(),
+                        Tag = "Pedone",
+                        Size = new Size(80, 80),
+                        Image = i == 2 ? Properties.Resources.PedoneBianco : Properties.Resources.PedoneNero,
+                        Location = new Point(0, 0),                        
+                    };
+                    //Aggiunta degli eventi
+                    AggiungiMetodiMovimentoPb(ref pb);
                     pnl.Controls.Add(pb);
-                    pb.Location = new Point(0, 0);
-                    pb.BringToFront();
-                    _AppoggioChar = Convert.ToInt32(_LetteraColonna);
-                    _AppoggioChar = _AppoggioChar + 7;
-                    _LetteraColonna = Convert.ToChar(_AppoggioChar);
+                    
+                    _LetteraColonna++;
                 }
-                Nero = true;
+            }
+            
+        }       
+        private void CreaCavalli()
+        {
+            char _LetteraColonna;
+            //Creo i 4 Cavalli
+            for (int i = 1; i < 10; i = i + 7)
+            {
+                _LetteraColonna = 'B';
+                for (int j = 0; j < 2; j++)
+                {
+                    //Creo un cavallo
+                    Panel pnl = (Panel)this.Controls["Casella" + _LetteraColonna.ToString() + i.ToString()];
+                    PictureBox pb = new PictureBox()
+                    {
+                        Name = "Cavallo" + (i + 1).ToString(),
+                        Location = new Point(0, 0),
+                        Image = i == 1 ? Properties.Resources.CavalloBianco : Properties.Resources.CavalloNero,
+                        Size = new Size(80, 80),
+                        Tag = "Cavallo"
+                    };
+                    //Aggiunta degli eventi
+                    AggiungiMetodiMovimentoPb(ref pb);                   
+                    pnl.Controls.Add(pb);
+
+                    _LetteraColonna = 'G';
+                }
 
             }
         }
-        private void CreaCavalli()
+
+        private void CreaAlfieri()
         {
-            int _AppoggioChar;
             char _LetteraColonna;
-            bool Nero = false;
-            //Creo i 4 Cavalli
-            for (int j = 1; j < 10; j = j + 7)
+            //Creo i 4 alfieri
+            for (int i = 1; i < 10; i = i + 7)
             {
-                _LetteraColonna = 'B';
-                for (int i = 0; i < 2; i++)
+                _LetteraColonna = 'C';
+                for (int j = 0; j < 2; j++)
+                {
+                    //Creo un Alfiere
+                    Panel pnl = (Panel)this.Controls["Casella" + _LetteraColonna.ToString() + i.ToString()];
+                    PictureBox pb = new PictureBox()
+                    {
+                        Name = "Alfiere" + (j + 1).ToString(),
+                        Location = new Point(0, 0),
+                        Image = i == 1 ? Properties.Resources.AlfiereBianco : Properties.Resources.AlfiereNero,
+                        Size = new Size(80, 80),
+                        Tag = "Alfiere"
+                    };
+                    //Aggiunta degli eventi
+                    AggiungiMetodiMovimentoPb(ref pb);
+                    pnl.Controls.Add(pb);
+
+                    _LetteraColonna = 'F';
+                }
+            }
+        }
+
+        private void CreaTorri()
+        {
+            char _LetteraColonna = 'A';
+            //Creo le 4 Torri
+            for (int i = 1; i < 10; i = i + 7)
+            {
+                _LetteraColonna = 'A';
+                for (int j = 0; j < 2; j++)
                 {
                     //Creo una Torre
-                    Panel pnl = (Panel)this.Controls["Casella" + _LetteraColonna.ToString() + j.ToString()];
-                    PictureBox pb = new PictureBox();
-                    if (Nero)
+                    Panel pnl = (Panel)this.Controls["Casella" + _LetteraColonna.ToString() + i.ToString()];
+                    PictureBox pb = new PictureBox()
                     {
-                        pb.Name = "CavalloNero" + (i + 1).ToString();
-                        pb.Image = Properties.Resources.CavalloNero;
-                    }
-                    else
-                    {
-                        pb.Name = "CavalloBianco" + (i + 1).ToString();
-                        pb.Image = Properties.Resources.CavalloBianco;
-                    }
-                    pb.Size = new Size(80, 80);
-                    pb.Tag = "Cavallo";
-                    pb.MouseUp += PictureBox_MouseUp;
-                    pb.MouseDown += PictureBox_MouseDown;
-                    pb.MouseMove += PictureBox_MouseMove;
-                    pb.Location = pnl.Location;
-                    pb.BackColor = Color.Transparent;
-                    this.Controls.Add(pb);
-                    pb.Parent.Controls.Remove(pb);
+                        Name = "Torre" + (j + 1).ToString(),
+                        Location = new Point(0, 0),
+                        Image = i == 1 ? Properties.Resources.TorreBinca : Properties.Resources.TorreNera,
+                        Size = new Size(80, 80),
+                        Tag = "Torre"
+                    };
+                    //Aggiunta degli eventi
+                    AggiungiMetodiMovimentoPb(ref pb);
                     pnl.Controls.Add(pb);
-                    pb.Location = new Point(0, 0);
-                    pb.BringToFront();
-                    _AppoggioChar = Convert.ToInt32(_LetteraColonna);
-                    _AppoggioChar = _AppoggioChar + 5;
-                    _LetteraColonna = Convert.ToChar(_AppoggioChar);
-                }
-                Nero = true;
 
+                    _LetteraColonna = 'H';
+                }
+            }
+        }
+
+        private void CreaRegine()
+        {
+            char _LetteraColonna = 'D';
+            //Creo le Regine
+            for (int i = 1; i < 10; i = i + 7)
+            {
+                //Creo un Re
+                Panel pnl = (Panel)this.Controls["Casella" + _LetteraColonna.ToString() + i.ToString()];
+                PictureBox pb = new PictureBox()
+                {
+                    Name = "Regina" + (i + 1).ToString(),
+                    Location = new Point(0, 0),
+                    Image = i == 1 ? Properties.Resources.ReginaBianca : Properties.Resources.ReginaNera,
+                    Size = new Size(80, 80),
+                    Tag = "Regina"
+                };
+                //Aggiunta degli eventi
+                AggiungiMetodiMovimentoPb(ref pb);
+                pnl.Controls.Add(pb);
             }
         }
         private void CreaRe()
         {
             char _LetteraColonna = 'E';
-            bool Nero = false;
             //Creo i Re
-            for (int j = 1; j < 10; j = j + 7)
+            for (int i = 1; i < 10; i = i + 7)
             {
-                //Creo una Torre
-                Panel pnl = (Panel)this.Controls["Casella" + _LetteraColonna.ToString() + j.ToString()];
-                PictureBox pb = new PictureBox();
-                if (Nero)
+                //Creo un Re
+                Panel pnl = (Panel)this.Controls["Casella" + _LetteraColonna.ToString() + i.ToString()];
+                PictureBox pb = new PictureBox()
                 {
-                    pb.Name = "ReNero";
-                    pb.Image = Properties.Resources.ReNero;
-                }
-                else
-                {
-                    pb.Name = "ReBianco";
-                    pb.Image = Properties.Resources.ReBianco;
-                }
-                pb.Size = new Size(80, 80);
-                pb.Tag = "Re";
-                pb.MouseUp += PictureBox_MouseUp;
-                pb.MouseDown += PictureBox_MouseDown;
-                pb.MouseMove += PictureBox_MouseMove;
-                pb.Location = pnl.Location;
-                pb.BackColor = Color.Transparent;
-                this.Controls.Add(pb);
-                pb.Parent.Controls.Remove(pb);
+                    Name = "Re" + (i + 1).ToString(),
+                    Location = new Point(0, 0),
+                    Image = i == 1 ? Properties.Resources.ReBianco : Properties.Resources.ReNero,
+                    Size = new Size(80, 80),
+                    Tag = "Re"
+                };
+                //Aggiunta degli eventi
+                AggiungiMetodiMovimentoPb(ref pb);
                 pnl.Controls.Add(pb);
-                pb.Location = new Point(0, 0);
-                pb.BringToFront();
-
-                Nero = true;
             }
             //Program.PosizioneReNero = "E8";
             //Program.PosizioneReBianco = "E1";
-        }
-        private void CreaRegina()
-        {
-            char _LetteraColonna = 'D';
-            bool Nero = false;
-            //Creo le Regine
-            for (int j = 1; j < 10; j = j + 7)
-            {
-                //Creo una Torre
-                Panel pnl = (Panel)this.Controls["Casella" + _LetteraColonna.ToString() + j.ToString()];
-                PictureBox pb = new PictureBox();
-                if (Nero)
-                {
-                    pb.Name = "ReginaNera";
-                    pb.Image = Properties.Resources.ReginaNera;
-                }
-                else
-                {
-                    pb.Name = "ReginaBianca";
-                    pb.Image = Properties.Resources.ReginaBianca;
-                }
-                pb.Size = new Size(80, 80);
-                pb.Tag = "Regina";
-                pb.MouseUp += PictureBox_MouseUp;
-                pb.MouseDown += PictureBox_MouseDown;
-                pb.MouseMove += PictureBox_MouseMove;
-                pb.Location = pnl.Location;
-                pb.BackColor = Color.Transparent;
-                this.Controls.Add(pb);
-                pb.Parent.Controls.Remove(pb);
-                pnl.Controls.Add(pb);
-                pb.Location = new Point(0, 0);
-                pb.BringToFront();
+        }        
 
-                Nero = true;
-            }
-        }
-        private void CreaAlfieri()
-        {
-            int _AppoggioChar;
-            char _LetteraColonna;
-            bool Nero = false;
-            //Creo i 4 alfieri
-            for (int j = 1; j < 10; j = j + 7)
-            {
-                _LetteraColonna = 'C';
-                for (int i = 0; i < 2; i++)
-                {
-                    //Creo una Torre
-                    Panel pnl = (Panel)this.Controls["Casella" + _LetteraColonna.ToString() + j.ToString()];
-                    PictureBox pb = new PictureBox();
-                    if (Nero)
-                    {
-                        pb.Name = "AlfiereNero" + (i + 1).ToString();
-                        pb.Image = Properties.Resources.AlfiereNero;
-                    }
-                    else
-                    {
-                        pb.Name = "AlfiereBianco" + (i + 1).ToString();
-                        pb.Image = Properties.Resources.AlfiereBianco;
-                    }
-                    pb.Size = new Size(80, 80);
-                    pb.Tag = "Alfiere";
-                    pb.MouseUp += PictureBox_MouseUp;
-                    pb.MouseDown += PictureBox_MouseDown;
-                    pb.MouseMove += PictureBox_MouseMove;
-                    pb.Location = pnl.Location;
-                    pb.BackColor = Color.Transparent;
-                    this.Controls.Add(pb);
-                    pb.Parent.Controls.Remove(pb);
-                    pnl.Controls.Add(pb);
-                    pb.Location = new Point(0, 0);
-                    pb.BringToFront();
-                    _AppoggioChar = Convert.ToInt32(_LetteraColonna);
-                    _AppoggioChar = _AppoggioChar + 3;
-                    _LetteraColonna = Convert.ToChar(_AppoggioChar);
-                }
-                Nero = true;
 
-            }
+        private void AggiungiMetodiMovimentoPb(ref PictureBox pb)
+        {
+            pb.MouseUp += PictureBox_MouseUp;
+            pb.MouseDown += PictureBox_MouseDown;
+            pb.MouseMove += PictureBox_MouseMove;
         }
+
         #endregion
     }
 }

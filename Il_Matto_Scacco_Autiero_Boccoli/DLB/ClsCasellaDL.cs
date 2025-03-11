@@ -74,7 +74,11 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                 if(_pezzoOspitato == null)
                     _pezzoOspitato = value;
                 else
-                    throw new Exception("Occupata");
+                {
+                    if (_pezzoOspitato.Colore == value.Colore)
+                        throw new Exception("Alleato");
+                    _pezzoOspitato = value;
+                }
 
             }
             get

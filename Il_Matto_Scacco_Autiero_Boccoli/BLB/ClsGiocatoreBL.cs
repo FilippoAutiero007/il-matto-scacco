@@ -69,6 +69,8 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                         {
                             case "Scivola":
                                 break;
+                            case "Occupata":
+                                break;
                             default:
                                 throw new Exception("Errore");
 
