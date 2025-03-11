@@ -37,39 +37,45 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         {
             set
             {
-                switch (_tipo)
-                {
-                    case Program.eTipoCasella.Normale:
-                        _pezzoOspitato = value;
-                        break;
-                    case Program.eTipoCasella.Ghiacciata:
-                        _pezzoOspitato = value;
-                        throw new Exception("Scivola");
-                    case Program.eTipoCasella.Trappola:
-                        _pezzoOspitato = value;
-                        throw new Exception("Trappola");
-                    case Program.eTipoCasella.Portale:
-                        _pezzoOspitato = value;
-                        throw new Exception("Portale");
-                    case Program.eTipoCasella.Protetta:
-                        _pezzoOspitato = value;
-                        throw new Exception("Protetta");
-                    case Program.eTipoCasella.Fango:
-                        _pezzoOspitato = value;
-                        throw new Exception("Fango");
-                    case Program.eTipoCasella.Burrone:
-                        _pezzoOspitato = value;
-                        throw new Exception("Burrone");
-                    case Program.eTipoCasella.Oscura:
-                        _pezzoOspitato = value;
-                        throw new Exception("Oscura");
-                    case Program.eTipoCasella.Muro:
-                        _pezzoOspitato = value;
-                        throw new Exception("Muro");
-                    default:
-                        break;
-                }
-                _pezzoOspitato = value;
+                if (value == null)
+                    _pezzoOspitato = value;
+                //switch (_tipo)
+                //{
+                //    case Program.eTipoCasella.Normale:
+                //        _pezzoOspitato = value;
+                //        break;
+                //    case Program.eTipoCasella.Ghiacciata:
+                //        _pezzoOspitato = value;
+                //        throw new Exception("Scivola");
+                //    case Program.eTipoCasella.Trappola:
+                //        _pezzoOspitato = value;
+                //        throw new Exception("Trappola");
+                //    case Program.eTipoCasella.Portale:
+                //        _pezzoOspitato = value;
+                //        throw new Exception("Portale");
+                //    case Program.eTipoCasella.Protetta:
+                //        _pezzoOspitato = value;
+                //        throw new Exception("Protetta");
+                //    case Program.eTipoCasella.Fango:
+                //        _pezzoOspitato = value;
+                //        throw new Exception("Fango");
+                //    case Program.eTipoCasella.Burrone:
+                //        _pezzoOspitato = value;
+                //        throw new Exception("Burrone");
+                //    case Program.eTipoCasella.Oscura:
+                //        _pezzoOspitato = value;
+                //        throw new Exception("Oscura");
+                //    case Program.eTipoCasella.Muro:
+                //        _pezzoOspitato = value;
+                //        throw new Exception("Muro");
+                //    default:
+                //        break;
+                //}
+                if(_pezzoOspitato == null)
+                    _pezzoOspitato = value;
+                else
+                    throw new Exception("Occupata");
+
             }
             get
             {
