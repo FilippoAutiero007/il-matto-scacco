@@ -53,6 +53,8 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             AggiungiTorri(ref Scacchiera);
             AggiungiCavalli(ref Scacchiera);
             AggiungiAlfieri(ref Scacchiera);
+            AggiungiRegine(ref Scacchiera);
+            AggiungiRe(ref Scacchiera);
             return Scacchiera;
         }
 
@@ -111,6 +113,28 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             }
         }
 
+        private static void AggiungiRegine(ref ClsCasellaDL[,] scacchiera)
+        {
+            Program.eColore ColoreRegina = Program.eColore.Bianco;
+
+            for (int i = 0; i < 10; i = i += 7)
+            {
+                scacchiera[i, 4].PezzoOspitato = new ClsReginaDL(true, ColoreRegina);
+                ColoreRegina = Program.eColore.Nero;
+            }
+        }
+
+        private static void AggiungiRe(ref ClsCasellaDL[,] scacchiera)
+        {
+            Program.eColore ColoreRe = Program.eColore.Bianco;
+
+            for (int i = 0; i < 10; i = i += 7)
+            {
+                scacchiera[i, 3].PezzoOspitato = new ClsReDL(true, ColoreRe);
+                ColoreRe = Program.eColore.Nero;
+            }
+        }
+
         private static ClsCasellaDL[,] CreaScacchieraCaselle(int dimensioneX, int dimensioneY)
         {
             bool AlternanzaColonna = false;
@@ -131,53 +155,53 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             return Scacchiera;
         }
 
-        internal static List<Panel> TrovaListaPannelliNero(ClsScacchieraDL Scacchiera)
-        {
-            List<Panel> ListaPannelli = new List<Panel>();
-            char _LetteraColonna = 'H';
-            int DimensioneX = Scacchiera.DimensioneX;
-            int DimensioneY = Scacchiera.DimensioneY;
-            bool _AlternanzaColonna = false;
-            bool _AlternanzaRiga = true;
+        //internal static List<Panel> TrovaListaPannelliNero(ClsScacchieraDL Scacchiera)
+        //{
+        //    List<Panel> ListaPannelli = new List<Panel>();
+        //    char _LetteraColonna = 'H';
+        //    int DimensioneX = Scacchiera.DimensioneX;
+        //    int DimensioneY = Scacchiera.DimensioneY;
+        //    bool _AlternanzaColonna = false;
+        //    bool _AlternanzaRiga = true;
 
-            for (int i = DimensioneX - 1; i >= 0; i--)
-            {
-                for (int j = DimensioneY - 1; j >= 0; j--)
-                {
-                    Panel pnl = new Panel()
-                    {
-                        Name = "Casella" + _LetteraColonna.ToString() + (i + 1).ToString(),
-                        Size = new Size(80, 80),
-                        Location = new Point(10 + j * 80, 10 + (DimensioneX - 1 - i) * 80)
-                    };
+        //    for (int i = DimensioneX - 1; i >= 0; i--)
+        //    {
+        //        for (int j = DimensioneY - 1; j >= 0; j--)
+        //        {
+        //            Panel pnl = new Panel()
+        //            {
+        //                Name = "Casella" + _LetteraColonna.ToString() + (i + 1).ToString(),
+        //                Size = new Size(80, 80),
+        //                Location = new Point(10 + j * 80, 10 + (DimensioneX - 1 - i) * 80)
+        //            };
 
-                    if (_AlternanzaColonna)
-                    {
-                        pnl.BackColor = Color.Black;
-                        _AlternanzaColonna = false;
-                    }
-                    else
-                    {
-                        pnl.BackColor = Color.White;
-                        _AlternanzaColonna = true;
-                    }
+        //            if (_AlternanzaColonna)
+        //            {
+        //                pnl.BackColor = Color.Black;
+        //                _AlternanzaColonna = false;
+        //            }
+        //            else
+        //            {
+        //                pnl.BackColor = Color.White;
+        //                _AlternanzaColonna = true;
+        //            }
 
-                    ListaPannelli.Add(pnl);
-                    _LetteraColonna--;
-                }
-                _LetteraColonna = 'H';
-                if (_AlternanzaRiga)
-                {
-                    _AlternanzaColonna = true;
-                    _AlternanzaRiga = false;
-                }
-                else
-                {
-                    _AlternanzaRiga = true;
-                    _AlternanzaColonna = false;
-                }
-            }
-            return ListaPannelli;
-        }
+        //            ListaPannelli.Add(pnl);
+        //            _LetteraColonna--;
+        //        }
+        //        _LetteraColonna = 'H';
+        //        if (_AlternanzaRiga)
+        //        {
+        //            _AlternanzaColonna = true;
+        //            _AlternanzaRiga = false;
+        //        }
+        //        else
+        //        {
+        //            _AlternanzaRiga = true;
+        //            _AlternanzaColonna = false;
+        //        }
+        //    }
+        //    return ListaPannelli;
+        //}
     }
 }
