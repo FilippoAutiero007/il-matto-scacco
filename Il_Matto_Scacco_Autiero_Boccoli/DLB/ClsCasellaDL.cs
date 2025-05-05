@@ -37,8 +37,6 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         {
             set
             {
-                if (value == null)
-                    _pezzoOspitato = value;
                 //switch (_tipo)
                 //{
                 //    case Program.eTipoCasella.Normale:
@@ -71,13 +69,17 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                 //    default:
                 //        break;
                 //}
-                if(_pezzoOspitato == null)
+                if (value == null)
+                    _pezzoOspitato = value;
+
+                if (_pezzoOspitato == null)
                     _pezzoOspitato = value;
                 else
-                {
+                {                    
                     if (_pezzoOspitato.Colore == value.Colore)
                         throw new Exception("Alleato");
-                    _pezzoOspitato = value;
+                    else
+                        throw new Exception("Nemico");
                 }
 
             }

@@ -19,11 +19,25 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         {
             ClsPezzoDL PezzoDaMuovere = PosizioneDiPartenza.PezzoOspitato;
             bool MossaPossibile = false;
-            if(PezzoDaMuovere is ClsPedoneDL)
+            if (PezzoDaMuovere is ClsPedoneDL)
             {
-                MossaPossibile = ClsPedoneBL.MossaDelPedonePossibile((ClsPedoneDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
+                if(ClsPedoneBL.MossaDelPedonePossibile((ClsPedoneDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera))
+                {                    
+                    try
+                    {
+                        EseguiPercorso(PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera, PezzoDaMuovere);
+                    }
+                    catch (Exception ex)
+                    {
+                        throw ex;
+                    }
+                    ((ClsPedoneDL)PosizioneDiPartenza.PezzoOspitato).MossaLungaDisponibile = false; //Tolgo la doppia mossa dalle disponibili del pedone
+                    //Se nulla ha provocato eccezioni, eseguo la mossa da codice
+                    Program.EseguiMossa(PosizioneDiPartenza, PosizioneDiArrivo, Giocatore, Scacchiera);
+                    
+                }
             }
-            else if(PezzoDaMuovere is ClsCavalloDL)
+            else if (PezzoDaMuovere is ClsCavalloDL)
             {
                 MossaPossibile = ClsCavalloBL.MossaDelCavalloPossibile((ClsCavalloDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
             }
@@ -39,7 +53,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             {
                 MossaPossibile = ClsReginaBL.MossaDellaReginaPossibile((ClsReginaDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
             }
-            else if(PezzoDaMuovere is ClsReDL)
+            else if (PezzoDaMuovere is ClsReDL)
             {
                 MossaPossibile = ClsReBL.MossaDelRePossibile((ClsReDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
             }
@@ -52,40 +66,40 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                 MossaPossibile = ClsSoldatoBL.MossaDelSoldatoPossibile((ClsSoldatoDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
             }
 
-            if (MossaPossibile)
-            {
-                List<ClsCasellaDL> Path = Program.RestituisciPercorso(PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
-                bool MossaFinale;
-                foreach (ClsCasellaDL Casella in Path)
-                {
-                    MossaFinale = Casella == Path.Last();
-                    try
-                    {
-                        Casella.PezzoOspitato = PezzoDaMuovere;
-                    }
-                    catch (Exception ex)
-                    {
-                        switch (ex.Message)
-                        {
-                            case "Scivola":
-                                break;
-                            case "Occupata":
-                                break;
-                            default:
-                                throw new Exception("Errore");
+            
+        }
 
-                        }
-                    }
-                    Casella.PezzoOspitato = null;
-                }
-                
-                Program.EseguiMossa(PosizioneDiPartenza, PosizioneDiArrivo, Giocatore, Scacchiera);
-            }
-            else
+        private static void EseguiPercorso(ClsCasellaDL PosizioneDiPartenza, ClsCasellaDL PosizioneDiArrivo, ClsScacchieraDL Scacchiera, ClsPezzoDL PezzoDaMuovere)
+        {
+            List<ClsCasellaDL> Path = Program.RestituisciPercorso(PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
+            bool MossaFinale;
+            foreach (ClsCasellaDL Casella in Path)
             {
-                throw new Exception("Regole"); 
-                throw new Exception("Casella murata");
-                throw new Exception("Trappola");
+                MossaFinale = Casella == Path.Last();
+                try
+                {
+                    Casella.PezzoOspitato = PezzoDaMuovere;
+                }
+                catch (Exception ex)
+                {
+                    switch (ex.Message)
+                    {
+                        case "Scivola":
+                            break;
+                        case "Nemico":
+                            if (!MossaFinale)
+                                throw new Exception("Bloccato");
+                            break;
+                        case "Alleato":
+                            if (!MossaFinale)
+                                throw new Exception("Bloccato");
+                            else
+                                throw new Exception("Alleato");
+                        default:
+                            throw new Exception("Errore");
+                    }
+                }
+                Casella.PezzoOspitato = null;
             }
         }
     }

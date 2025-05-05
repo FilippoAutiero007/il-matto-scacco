@@ -62,7 +62,6 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         private static void AggiungiAlfieri(ref ClsCasellaDL[,] scacchiera)
         {
             Program.eColore ColoreAlfiere = Program.eColore.Bianco;
-
             for (int i = 0; i < 10; i = i += 7)
             {
                 for (int j = 2; j < 7; j = j += 3)
@@ -76,7 +75,6 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         private static void AggiungiCavalli(ref ClsCasellaDL[,] scacchiera)
         {
             Program.eColore ColoreCavallo = Program.eColore.Bianco;
-
             for (int i = 0; i < 10; i = i += 7)
             {
                 for (int j = 1; j < 7; j = j += 5)
@@ -89,9 +87,9 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 
         private static void AggiungiTorri(ref ClsCasellaDL[,] scacchiera)
         {
+            Program.eColore ColoreTorre = Program.eColore.Bianco;
             for (int i = 0; i < 10; i = i += 7)
             {
-                Program.eColore ColoreTorre = Program.eColore.Bianco;
                 for (int j = 0; j < 8; j = j += 7)
                 {
                     scacchiera[i, j].PezzoOspitato = new ClsTorreDL(true, ColoreTorre);
@@ -116,7 +114,6 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         private static void AggiungiRegine(ref ClsCasellaDL[,] scacchiera)
         {
             Program.eColore ColoreRegina = Program.eColore.Bianco;
-
             for (int i = 0; i < 10; i = i += 7)
             {
                 scacchiera[i, 4].PezzoOspitato = new ClsReginaDL(true, ColoreRegina);
@@ -127,7 +124,6 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         private static void AggiungiRe(ref ClsCasellaDL[,] scacchiera)
         {
             Program.eColore ColoreRe = Program.eColore.Bianco;
-
             for (int i = 0; i < 10; i = i += 7)
             {
                 scacchiera[i, 3].PezzoOspitato = new ClsReDL(true, ColoreRe);

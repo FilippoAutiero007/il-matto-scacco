@@ -22,7 +22,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             else
             {
                 Program.eTraiettoria _traiettoria = Program.TrovaTraiettoria(Posizione.Posizione, NuovaPosizione.Posizione);
-                Program.RestituisciCombinazioniTraiettoria(_traiettoria, out int SommaRiga, out int SommaColonna); 
+                Program.RestituisciCombinazioniTraiettoria(_traiettoria, out int SommaRiga, out int SommaColonna);
 
                 while (PosizionePuntata!= NuovaPosizione.Posizione)
                 {

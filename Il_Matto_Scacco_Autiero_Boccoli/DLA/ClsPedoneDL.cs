@@ -10,15 +10,15 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
     {
         public ClsPedoneDL (bool InGioco, Program.eColore Colore) : base(InGioco, Colore)
         {
-            MossaLungaFatta = false; //La prima mossa del pedone può essere "lunga"
+            MossaLungaDisponibile = true; //La prima mossa del pedone può essere "lunga"
         }
         #region Variabili
-        bool _mossaLungaFatta;
+        bool _mossaLungaDisponibile;
 
         #endregion
 
         #region Proprieta
-        public bool MossaLungaFatta { get => _mossaLungaFatta; set => _mossaLungaFatta = value; }
+        public bool MossaLungaDisponibile { get => _mossaLungaDisponibile; set => _mossaLungaDisponibile = value; }
 
         #endregion
     }

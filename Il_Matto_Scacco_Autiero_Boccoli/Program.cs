@@ -115,6 +115,8 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         internal static void EseguiMossa(ClsCasellaDL PosizioneDiPartenza, ClsCasellaDL PosizioneDiArrivo, ClsGiocatoreDL Giocatore, ClsScacchieraDL Scacchiera)
         {
             PosizioneDiArrivo.PezzoOspitato = PosizioneDiPartenza.PezzoOspitato;
+            PosizioneDiPartenza.PezzoOspitato = null;
+
             SalvaSuFile(PosizioneDiPartenza,PosizioneDiArrivo,Giocatore,Scacchiera);
         }
 

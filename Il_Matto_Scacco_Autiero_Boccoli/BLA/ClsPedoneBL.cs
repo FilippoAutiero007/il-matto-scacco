@@ -23,15 +23,18 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 
             if (Colonna == NuovaColonna) //Il pedone si sta spostando verticalmente
             {
+                if (Scacchiera.Scacchiera[NuovaRiga, NuovaColonna].PezzoOspitato != null) //Il pedone non può mangiare verticalmente
+                    return false;
+
                 int DifferenzaRiga = NuovaPosizione.Riga.CompareTo(Posizione.Riga);
                 if (DifferenzaRiga == Spostameto)
                 {
                     if (NuovaPosizione.Riga == Posizione.Riga + (Spostameto * 2))
                     {
-                        if (PedoneDaMuovere.MossaLungaFatta)
-                            return false;
-                        else
+                        if (PedoneDaMuovere.MossaLungaDisponibile)
                             return true;
+                        else
+                            return false;
                     }
                     else if (NuovaRiga == Riga + Spostameto)
                         return true;
@@ -43,7 +46,8 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             }
             else if (Scacchiera.Scacchiera[NuovaRiga, NuovaColonna].PezzoOspitato != null)
             {
-                if (NuovaColonna == Colonna + Spostameto)
+                
+                if (Math.Abs(NuovaColonna - Colonna) == 1)
                 {
                     if (NuovaRiga == Riga + Spostameto)
                         return true;

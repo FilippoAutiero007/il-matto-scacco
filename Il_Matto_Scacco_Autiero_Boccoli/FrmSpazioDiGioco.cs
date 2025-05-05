@@ -103,7 +103,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                 try
                 {
                     ClsGiocatoreBL.Mossa(PosizioneIniziale, PosizioneFinale, Partita.Giocatore1, Partita.Scacchiera);
-                    TrunoDel = TrunoDel == Program.eColore.Nero ? Program.eColore.Bianco : Program.eColore.Nero; 
+                    TrunoDel = TrunoDel == Program.eColore.Nero ? Program.eColore.Bianco : Program.eColore.Nero; //Toggle del turno 
                     SpostaPictureBox(PictureBoxDaMuovere, PannelloSottoAlMouse);
                 }
                 catch (Exception ex)

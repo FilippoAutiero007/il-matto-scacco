@@ -26,7 +26,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                 {
                     if (NuovaPosizione.Riga == Posizione.Riga + (Spostameto * 2))
                     {
-                        if (SoldatoDaMuovere.MossaLungaFatta)
+                        if (SoldatoDaMuovere.MossaLungaDisponibile) //Probabilmente sbagliato qui
                             return false;
                         else
                             return true;
