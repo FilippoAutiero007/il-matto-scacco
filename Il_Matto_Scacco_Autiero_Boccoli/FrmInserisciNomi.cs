@@ -6,6 +6,7 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.IO; //Aggiunta per File
+using MySqlConnector;
 using System.Windows.Forms;//Aggiunta per MessageBox
 
 
@@ -13,6 +14,10 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 {
     public partial class FrmInserisciNomi : Form
     {
+        MySqlConnection dbConn;        // Connessione al DB
+        MySqlDataAdapter dbDA;         // Ponte tra connection e dataset
+        MySqlCommand dbSql;            // Istruzione SQL
+
         string NomeGiocatore1;
         string NomeGiocatore2;
         int PartiteVinte1;
@@ -21,10 +26,32 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         {
             InitializeComponent();
         }
+        //private void TestDatabaseConnection()
+        //{
+        //    try
+        //    {
+        //        // Connessione al database
+        //        using (MySqlConnection dbConn = new MySqlConnection(Properties.Settings.Default.DbConnStr))
+        //        {
+        //            dbConn.Open();
+
+        //            // Se la connessione è stata stabilita con successo
+        //            MessageBox.Show("Connessione al database stabilita con successo!");
+
+        //            // Chiudi la connessione
+        //            dbConn.Close();
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        // Se c'è un errore nella connessione
+        //        MessageBox.Show("Errore durante la connessione al database: " + ex.Message);
+        //    }
+        //}
 
         private void btsalva_Click(object sender, EventArgs e)
         {
-
+            //TestDatabaseConnection(); vedere se il db e collegato 
             if (!string.IsNullOrEmpty(tbGiocatore1.Text) &&
                 !string.IsNullOrEmpty(tbGiocatore2.Text))
             {
@@ -52,6 +79,69 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             {
 
             }
+
+
+            // correggere ID PEZZO e una chiave esterna e prende il valore dal ID della tabella PEZZO ancora da fare quanod si salva la partita 
+            // se da erorre sul id del giocatore sulla tabella muove mettere in sql:
+            //ALTER TABLE `muove`
+            //MODIFY `ID` int NOT NULL AUTO_INCREMENT;
+
+
+            //if (!string.IsNullOrEmpty(tbGiocatore1.Text) && !string.IsNullOrEmpty(tbGiocatore2.Text))
+            //{
+            //    NomeGiocatore1 = tbGiocatore1.Text.Trim();
+            //    NomeGiocatore2 = tbGiocatore2.Text.Trim();
+
+            //    try
+            //    {
+            //        //Connessione al database
+            //        dbConn = new MySqlConnection(Properties.Settings.Default.DbConnStr);
+            //        dbConn.Open();
+
+            //        //Registriamo prima il giocatore nella tabella muove 
+            //        string queryMuove1 = "INSERT INTO muove (giocatoreNome) VALUES (@nomeGiocatore)";
+            //        dbSql = new MySqlCommand(queryMuove1, dbConn);
+            //        dbSql.Parameters.AddWithValue("@nomeGiocatore", NomeGiocatore1);
+            //        dbSql.ExecuteNonQuery();
+
+            //        string queryMuove2 = "INSERT INTO muove (giocatoreNome) VALUES (@nomeGiocatore)";
+            //        dbSql = new MySqlCommand(queryMuove2, dbConn);
+            //        dbSql.Parameters.AddWithValue("@nomeGiocatore", NomeGiocatore2);
+            //        dbSql.ExecuteNonQuery();
+
+            //        //inseriamo il giocatore nella tabella giocatore 
+            //        string queryGiocatore1 = "INSERT INTO giocatore (Nome, PartiteVinte) VALUES (@nomeGiocatore, 0)";
+            //        dbSql = new MySqlCommand(queryGiocatore1, dbConn);
+            //        dbSql.Parameters.AddWithValue("@nomeGiocatore", NomeGiocatore1);
+            //        dbSql.ExecuteNonQuery();
+
+            //        string queryGiocatore2 = "INSERT INTO giocatore (Nome, PartiteVinte) VALUES (@nomeGiocatore, 0)";
+            //        dbSql = new MySqlCommand(queryGiocatore2, dbConn);
+            //        dbSql.Parameters.AddWithValue("@nomeGiocatore", NomeGiocatore2);
+            //        dbSql.ExecuteNonQuery();
+
+            //        dbConn.Close();
+
+            //        MessageBox.Show("Giocatori registrati!");
+
+            //        // Prosegui con la creazione della partita
+            //        ClsScacchieraDL Scacchiera = new ClsScacchieraDL(8, 8); // per ora fisso
+            //        ClsGiocatoreDL Giocatore1 = new ClsGiocatoreDL(NomeGiocatore1, 0, 0);
+            //        ClsGiocatoreDL Giocatore2 = new ClsGiocatoreDL(NomeGiocatore2, 0, 0);
+            //        ClsPartitaDL Partita = new ClsPartitaDL(Giocatore1, Giocatore2, Scacchiera);
+
+            //        FrmSpazioDiGioco frmSpazioDiGioco = new FrmSpazioDiGioco(Partita);
+            //        frmSpazioDiGioco.ShowDialog();
+            //    }
+            //    catch (Exception ex)
+            //    {
+            //        MessageBox.Show("Errore durante il salvataggio dei giocatori: " + ex.Message);
+            //    }
+            //}
+            //else
+            //{
+            //    MessageBox.Show("Inserisci i nomi di entrambi i giocatori.");
+            //}
         }
 
 
