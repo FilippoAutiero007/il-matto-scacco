@@ -88,7 +88,7 @@
             this.tbGiocatore1.Name = "tbGiocatore1";
             this.tbGiocatore1.Size = new System.Drawing.Size(100, 20);
             this.tbGiocatore1.TabIndex = 7;
-            this.tbGiocatore1.Text = "Filippo";
+            this.tbGiocatore1.Text = "";
             this.tbGiocatore1.TextChanged += new System.EventHandler(this.tbGiocatore1_TextChanged);
             // 
             // lbNomiSimili
@@ -106,7 +106,7 @@
             this.tbGiocatore2.Name = "tbGiocatore2";
             this.tbGiocatore2.Size = new System.Drawing.Size(100, 20);
             this.tbGiocatore2.TabIndex = 9;
-            this.tbGiocatore2.Text = "Filippo";
+            this.tbGiocatore2.Text = "";
             // 
             // label2
             // 

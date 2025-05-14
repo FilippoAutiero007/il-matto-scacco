@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -52,33 +52,33 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         private void btsalva_Click(object sender, EventArgs e)
         {
             //TestDatabaseConnection(); vedere se il db e collegato 
-            if (!string.IsNullOrEmpty(tbGiocatore1.Text) &&
-                !string.IsNullOrEmpty(tbGiocatore2.Text))
-            {
-                NomeGiocatore1 = tbGiocatore1.Text;
-                NomeGiocatore2 = tbGiocatore2.Text;
-                try
-                {
+            //if (!string.IsNullOrEmpty(tbGiocatore1.Text) &&
+            //    !string.IsNullOrEmpty(tbGiocatore2.Text))
+            //{
+            //    NomeGiocatore1 = tbGiocatore1.Text;
+            //    NomeGiocatore2 = tbGiocatore2.Text;
+            //    try
+            //    {
 
-                }
-                catch (Exception ex)
-                {
+            //    }
+            //    catch (Exception ex)
+            //    {
 
-                    throw;
-                }
-                //PartiteVinte1 = TrovaPartiteVinteGiocatore(NomeGiocatore1);
-                //PartiteVinte2 = TrovaPartiteVinteGiocatore(NomeGiocatore2);
-                ClsScacchieraDL Scacchiera = new ClsScacchieraDL(8, 8);//Per ora li metto così ma dopo deve essere dinamico, forse server una nuova form
-                ClsGiocatoreDL Giocatore1 = new ClsGiocatoreDL(NomeGiocatore1, PartiteVinte1, 0);
-                ClsGiocatoreDL Giocatore2 = new ClsGiocatoreDL(NomeGiocatore2, PartiteVinte2, 0);
-                ClsPartitaDL Partita = new ClsPartitaDL(Giocatore1, Giocatore2, Scacchiera);
-                FrmSpazioDiGioco frmSpazioDiGioco = new FrmSpazioDiGioco(Partita);
-                frmSpazioDiGioco.ShowDialog();
-            }
-            else
-            {
+            //        throw;
+            //    }
+            //    //PartiteVinte1 = TrovaPartiteVinteGiocatore(NomeGiocatore1);
+            //    //PartiteVinte2 = TrovaPartiteVinteGiocatore(NomeGiocatore2);
+            //    ClsScacchieraDL Scacchiera = new ClsScacchieraDL(8, 8);//Per ora li metto così ma dopo deve essere dinamico, forse server una nuova form
+            //    ClsGiocatoreDL Giocatore1 = new ClsGiocatoreDL(NomeGiocatore1, PartiteVinte1, 0);
+            //    ClsGiocatoreDL Giocatore2 = new ClsGiocatoreDL(NomeGiocatore2, PartiteVinte2, 0);
+            //    ClsPartitaDL Partita = new ClsPartitaDL(Giocatore1, Giocatore2, Scacchiera);
+            //    FrmSpazioDiGioco frmSpazioDiGioco = new FrmSpazioDiGioco(Partita);
+            //    frmSpazioDiGioco.ShowDialog();
+            //}
+            //else
+            //{
 
-            }
+            //}
 
 
             // correggere ID PEZZO e una chiave esterna e prende il valore dal ID della tabella PEZZO ancora da fare quanod si salva la partita 
@@ -87,61 +87,62 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             //MODIFY `ID` int NOT NULL AUTO_INCREMENT;
 
 
-            //if (!string.IsNullOrEmpty(tbGiocatore1.Text) && !string.IsNullOrEmpty(tbGiocatore2.Text))
-            //{
-            //    NomeGiocatore1 = tbGiocatore1.Text.Trim();
-            //    NomeGiocatore2 = tbGiocatore2.Text.Trim();
+            if (!string.IsNullOrEmpty(tbGiocatore1.Text) && !string.IsNullOrEmpty(tbGiocatore2.Text))
+            {
+                NomeGiocatore1 = tbGiocatore1.Text.Trim();
+                NomeGiocatore2 = tbGiocatore2.Text.Trim();
 
-            //    try
-            //    {
-            //        //Connessione al database
-            //        dbConn = new MySqlConnection(Properties.Settings.Default.DbConnStr);
-            //        dbConn.Open();
+                try
+                {
+                    // Connessione al database
+                    dbConn = new MySqlConnection(Properties.Settings.Default.DbConnStr);
+                    dbConn.Open();
 
-            //        //Registriamo prima il giocatore nella tabella muove 
-            //        string queryMuove1 = "INSERT INTO muove (giocatoreNome) VALUES (@nomeGiocatore)";
-            //        dbSql = new MySqlCommand(queryMuove1, dbConn);
-            //        dbSql.Parameters.AddWithValue("@nomeGiocatore", NomeGiocatore1);
-            //        dbSql.ExecuteNonQuery();
+                    // Inseriamo prima il giocatore nella tabella giocatore
+                    string queryGiocatore1 = "INSERT INTO giocatore (Nome, `Partite Vinte`) VALUES (@nomeGiocatore, 0)";
+                    dbSql = new MySqlCommand(queryGiocatore1, dbConn);
+                    dbSql.Parameters.AddWithValue("@nomeGiocatore", NomeGiocatore1);
+                    dbSql.ExecuteNonQuery();
 
-            //        string queryMuove2 = "INSERT INTO muove (giocatoreNome) VALUES (@nomeGiocatore)";
-            //        dbSql = new MySqlCommand(queryMuove2, dbConn);
-            //        dbSql.Parameters.AddWithValue("@nomeGiocatore", NomeGiocatore2);
-            //        dbSql.ExecuteNonQuery();
+                    string queryGiocatore2 = "INSERT INTO giocatore (Nome, `Partite Vinte`) VALUES (@nomeGiocatore, 0)";
+                    dbSql = new MySqlCommand(queryGiocatore2, dbConn);
+                    dbSql.Parameters.AddWithValue("@nomeGiocatore", NomeGiocatore2);
+                    dbSql.ExecuteNonQuery();
 
-            //        //inseriamo il giocatore nella tabella giocatore 
-            //        string queryGiocatore1 = "INSERT INTO giocatore (Nome, PartiteVinte) VALUES (@nomeGiocatore, 0)";
-            //        dbSql = new MySqlCommand(queryGiocatore1, dbConn);
-            //        dbSql.Parameters.AddWithValue("@nomeGiocatore", NomeGiocatore1);
-            //        dbSql.ExecuteNonQuery();
+                    // Poi registriamo il giocatore nella tabella muove
+                    string queryMuove1 = "INSERT INTO muove (giocatoreNome, IDPezzo) VALUES (@nomeGiocatore, NULL)";
+                    dbSql = new MySqlCommand(queryMuove1, dbConn);
+                    dbSql.Parameters.AddWithValue("@nomeGiocatore", NomeGiocatore1);
+                    dbSql.ExecuteNonQuery();
 
-            //        string queryGiocatore2 = "INSERT INTO giocatore (Nome, PartiteVinte) VALUES (@nomeGiocatore, 0)";
-            //        dbSql = new MySqlCommand(queryGiocatore2, dbConn);
-            //        dbSql.Parameters.AddWithValue("@nomeGiocatore", NomeGiocatore2);
-            //        dbSql.ExecuteNonQuery();
+                    string queryMuove2 = "INSERT INTO muove (giocatoreNome, IDPezzo) VALUES (@nomeGiocatore, NULL)";
+                    dbSql = new MySqlCommand(queryMuove2, dbConn);
+                    dbSql.Parameters.AddWithValue("@nomeGiocatore", NomeGiocatore2);
+                    dbSql.ExecuteNonQuery();
 
-            //        dbConn.Close();
+                    dbConn.Close();
 
-            //        MessageBox.Show("Giocatori registrati!");
+                    MessageBox.Show("Giocatori registrati!");
 
-            //        // Prosegui con la creazione della partita
-            //        ClsScacchieraDL Scacchiera = new ClsScacchieraDL(8, 8); // per ora fisso
-            //        ClsGiocatoreDL Giocatore1 = new ClsGiocatoreDL(NomeGiocatore1, 0, 0);
-            //        ClsGiocatoreDL Giocatore2 = new ClsGiocatoreDL(NomeGiocatore2, 0, 0);
-            //        ClsPartitaDL Partita = new ClsPartitaDL(Giocatore1, Giocatore2, Scacchiera);
+                    // Prosegui con la creazione della partita
+                    ClsScacchieraDL Scacchiera = new ClsScacchieraDL(8, 8); // per ora fisso
+                    ClsGiocatoreDL Giocatore1 = new ClsGiocatoreDL(NomeGiocatore1, 0, 0);
+                    ClsGiocatoreDL Giocatore2 = new ClsGiocatoreDL(NomeGiocatore2, 0, 0);
+                    ClsPartitaDL Partita = new ClsPartitaDL(Giocatore1, Giocatore2, Scacchiera);
 
-            //        FrmSpazioDiGioco frmSpazioDiGioco = new FrmSpazioDiGioco(Partita);
-            //        frmSpazioDiGioco.ShowDialog();
-            //    }
-            //    catch (Exception ex)
-            //    {
-            //        MessageBox.Show("Errore durante il salvataggio dei giocatori: " + ex.Message);
-            //    }
-            //}
-            //else
-            //{
-            //    MessageBox.Show("Inserisci i nomi di entrambi i giocatori.");
-            //}
+                    FrmSpazioDiGioco frmSpazioDiGioco = new FrmSpazioDiGioco(Partita);
+                    frmSpazioDiGioco.ShowDialog();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Errore durante il salvataggio dei giocatori: " + ex.Message);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Inserisci i nomi di entrambi i giocatori.");
+            }
+
         }
 
 
@@ -267,29 +268,60 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 
         private void tbGiocatore1_TextChanged(object sender, EventArgs e)
         {
-            List<string> NomiSimili = new List<string>();
-            string NomeFile = "ListaGiocatori.txt";
-            StreamReader sr = new StreamReader(NomeFile);
-
-            while (!sr.EndOfStream)
+            if (string.IsNullOrEmpty(tbGiocatore1.Text))
             {
-                string RigaLetta = sr.ReadLine();
-                if (RigaLetta != "")
+                lbNomiSimili.Items.Clear();
+                return;
+            }
+
+            List<string> NomiSimili = new List<string>();
+            
+            try
+            {
+                // Utilizzo l'oggetto dbConn già esistente
+                if (dbConn == null)
                 {
-                    string[] PartiRiga = RigaLetta.Split(',');
-                    int Operazioni;
-                    string NomeLetto = PartiRiga[0];
-                    //PartiRiga[0] == NomeGiocatore
-                    //PartiRiga[1] == PartiteVinte
-                    Operazioni = CalcolaDistanza(tbGiocatore1.Text, NomeLetto);
-                    if (Operazioni <= 3)
+                    dbConn = new MySqlConnection(Properties.Settings.Default.DbConnStr);
+                }
+                
+                // Se la connessione è chiusa, la apro
+                if (dbConn.State != ConnectionState.Open)
+                {
+                    dbConn.Open();
+                    
+                    // Query per ottenere tutti i nomi dei giocatori dal database
+                    string query = "SELECT DISTINCT giocatoreNome FROM muove";
+                    MySqlCommand cmd = new MySqlCommand(query, dbConn);
+                    
+                    using (MySqlDataReader reader = cmd.ExecuteReader())
                     {
-                        NomiSimili.Add(NomeLetto);                        
+                        while (reader.Read())
+                        {
+                            string nomeLetto = reader["giocatoreNome"].ToString();
+                            
+                            // Calcola la distanza tra il nome digitato e quello dal database
+                            int operazioni = CalcolaDistanza(tbGiocatore1.Text, nomeLetto);
+                            
+                            // Se la distanza è piccola (entro 3 operazioni), aggiungilo ai suggerimenti
+                            if (operazioni <= 3)
+                            {
+                                NomiSimili.Add(nomeLetto);
+                            }
+                        }
                     }
+                    
+                    // Popola il listbox con i nomi simili
                     Popolalb(NomiSimili);
                 }
             }
-            sr.Close();
+            catch (Exception ex)
+            {
+                // Gestione dell'errore silenzioso - non bloccare l'UI per errori di suggerimento
+                Console.WriteLine("Errore nel recupero dei suggerimenti: " + ex.Message);
+                
+                // In caso di errore, pulisce la lista dei suggerimenti
+                lbNomiSimili.Items.Clear();
+            }
         }
 
         private void lbNomiSimili_SelectedIndexChanged(object sender, EventArgs e)
@@ -303,5 +335,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             
 
         }
+
+
     }
 }
