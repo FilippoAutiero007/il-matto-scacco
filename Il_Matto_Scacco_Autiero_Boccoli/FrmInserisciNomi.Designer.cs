@@ -88,7 +88,6 @@
             this.tbGiocatore1.Name = "tbGiocatore1";
             this.tbGiocatore1.Size = new System.Drawing.Size(100, 20);
             this.tbGiocatore1.TabIndex = 7;
-            this.tbGiocatore1.Text = "";
             this.tbGiocatore1.TextChanged += new System.EventHandler(this.tbGiocatore1_TextChanged);
             // 
             // lbNomiSimili
@@ -106,7 +105,6 @@
             this.tbGiocatore2.Name = "tbGiocatore2";
             this.tbGiocatore2.Size = new System.Drawing.Size(100, 20);
             this.tbGiocatore2.TabIndex = 9;
-            this.tbGiocatore2.Text = "";
             // 
             // label2
             // 
@@ -148,6 +146,8 @@
             this.Controls.Add(this.label1);
             this.Controls.Add(this.tbGiocatore1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximumSize = new System.Drawing.Size(713, 337);
+            this.MinimumSize = new System.Drawing.Size(713, 337);
             this.Name = "FrmInserisciNomi";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.ResumeLayout(false);

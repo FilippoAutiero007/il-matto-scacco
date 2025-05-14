@@ -94,37 +94,52 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 
                 try
                 {
-                    // Connessione al database
+                    //connessione al database
                     dbConn = new MySqlConnection(Properties.Settings.Default.DbConnStr);
                     dbConn.Open();
 
-                    // Inseriamo prima il giocatore nella tabella giocatore
-                    string queryGiocatore1 = "INSERT INTO giocatore (Nome, `Partite Vinte`) VALUES (@nomeGiocatore, 0)";
-                    dbSql = new MySqlCommand(queryGiocatore1, dbConn);
-                    dbSql.Parameters.AddWithValue("@nomeGiocatore", NomeGiocatore1);
-                    dbSql.ExecuteNonQuery();
+                    //funzione per gestire l'inserimento o l'aggiornamento di un giocatore
+                    void GestisciGiocatore(string nomeGiocatore)
+                    {
+                        string checkQuery = "SELECT COUNT(*) FROM giocatore WHERE Nome = @nomeGiocatore";
+                        dbSql = new MySqlCommand(checkQuery, dbConn);
+                        dbSql.Parameters.AddWithValue("@nomeGiocatore", nomeGiocatore);
+                        int count = Convert.ToInt32(dbSql.ExecuteScalar());
 
-                    string queryGiocatore2 = "INSERT INTO giocatore (Nome, `Partite Vinte`) VALUES (@nomeGiocatore, 0)";
-                    dbSql = new MySqlCommand(queryGiocatore2, dbConn);
-                    dbSql.Parameters.AddWithValue("@nomeGiocatore", NomeGiocatore2);
-                    dbSql.ExecuteNonQuery();
+                        if (count == 0)
+                        {
+                            //inserisci il nuovo giocatore con Partite Vinte = 0
+                            string insertQuery = "INSERT INTO giocatore (Nome, `Partite Vinte`) VALUES (@nomeGiocatore, 0)";
+                            dbSql = new MySqlCommand(insertQuery, dbConn);
+                            dbSql.Parameters.AddWithValue("@nomeGiocatore", nomeGiocatore);
+                            dbSql.ExecuteNonQuery();
+                        }
 
-                    // Poi registriamo il giocatore nella tabella muove
-                    string queryMuove1 = "INSERT INTO muove (giocatoreNome, IDPezzo) VALUES (@nomeGiocatore, NULL)";
-                    dbSql = new MySqlCommand(queryMuove1, dbConn);
-                    dbSql.Parameters.AddWithValue("@nomeGiocatore", NomeGiocatore1);
-                    dbSql.ExecuteNonQuery();
+                        //verifica se esiste già un record nella tabella muove per il giocatore
+                        string checkMuoveQuery = "SELECT COUNT(*) FROM muove WHERE giocatoreNome = @nomeGiocatore AND IDPezzo IS NULL";
+                        dbSql = new MySqlCommand(checkMuoveQuery, dbConn);
+                        dbSql.Parameters.AddWithValue("@nomeGiocatore", nomeGiocatore);
+                        int muoveCount = Convert.ToInt32(dbSql.ExecuteScalar());
 
-                    string queryMuove2 = "INSERT INTO muove (giocatoreNome, IDPezzo) VALUES (@nomeGiocatore, NULL)";
-                    dbSql = new MySqlCommand(queryMuove2, dbConn);
-                    dbSql.Parameters.AddWithValue("@nomeGiocatore", NomeGiocatore2);
-                    dbSql.ExecuteNonQuery();
+                        if (muoveCount == 0)
+                        {
+                            //inserisci un record nella tabella muove per il giocatore
+                            string queryMuove = "INSERT INTO muove (giocatoreNome, IDPezzo) VALUES (@nomeGiocatore, NULL)";
+                            dbSql = new MySqlCommand(queryMuove, dbConn);
+                            dbSql.Parameters.AddWithValue("@nomeGiocatore", nomeGiocatore);
+                            dbSql.ExecuteNonQuery();
+                        }
+                    }
+
+                    //gestione dei giocatori
+                    GestisciGiocatore(NomeGiocatore1);
+                    GestisciGiocatore(NomeGiocatore2);
 
                     dbConn.Close();
 
                     MessageBox.Show("Giocatori registrati!");
 
-                    // Prosegui con la creazione della partita
+               
                     ClsScacchieraDL Scacchiera = new ClsScacchieraDL(8, 8); // per ora fisso
                     ClsGiocatoreDL Giocatore1 = new ClsGiocatoreDL(NomeGiocatore1, 0, 0);
                     ClsGiocatoreDL Giocatore2 = new ClsGiocatoreDL(NomeGiocatore2, 0, 0);
@@ -275,66 +290,72 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             }
 
             List<string> NomiSimili = new List<string>();
-            
+
             try
             {
-                // Utilizzo l'oggetto dbConn già esistente
+                
                 if (dbConn == null)
                 {
                     dbConn = new MySqlConnection(Properties.Settings.Default.DbConnStr);
                 }
-                
+
                 // Se la connessione è chiusa, la apro
                 if (dbConn.State != ConnectionState.Open)
                 {
                     dbConn.Open();
-                    
-                    // Query per ottenere tutti i nomi dei giocatori dal database
-                    string query = "SELECT DISTINCT giocatoreNome FROM muove";
-                    MySqlCommand cmd = new MySqlCommand(query, dbConn);
-                    
-                    using (MySqlDataReader reader = cmd.ExecuteReader())
-                    {
-                        while (reader.Read())
-                        {
-                            string nomeLetto = reader["giocatoreNome"].ToString();
-                            
-                            // Calcola la distanza tra il nome digitato e quello dal database
-                            int operazioni = CalcolaDistanza(tbGiocatore1.Text, nomeLetto);
-                            
-                            // Se la distanza è piccola (entro 3 operazioni), aggiungilo ai suggerimenti
-                            if (operazioni <= 3)
-                            {
-                                NomiSimili.Add(nomeLetto);
-                            }
-                        }
-                    }
-                    
-                    // Popola il listbox con i nomi simili
-                    Popolalb(NomiSimili);
                 }
+
+                // Query per ottenere tutti i nomi dei giocatori dal database
+                string query = "SELECT DISTINCT giocatoreNome FROM muove";
+                MySqlCommand cmd = new MySqlCommand(query, dbConn);
+
+                // Utilizzo di MySqlDataAdapter e DataTable per recuperare i risultati
+                MySqlDataAdapter adapter = new MySqlDataAdapter(cmd);
+                DataTable dataTable = new DataTable();
+                adapter.Fill(dataTable);
+
+                foreach (DataRow row in dataTable.Rows)
+                {
+                    string nomeLetto = row["giocatoreNome"].ToString();
+
+                    // Calcola la distanza tra il nome digitato e quello dal database
+                    int operazioni = CalcolaDistanza(tbGiocatore1.Text, nomeLetto);
+
+                    // Se la distanza è piccola (entro 3 operazioni), aggiungilo ai suggerimenti
+                    if (operazioni <= 3)
+                    {
+                        NomiSimili.Add(nomeLetto);
+                    }
+                }
+
+                // Popola il listbox con i nomi simili
+                Popolalb(NomiSimili);
             }
             catch (Exception ex)
             {
-                // Gestione dell'errore silenzioso - non bloccare l'UI per errori di suggerimento
                 Console.WriteLine("Errore nel recupero dei suggerimenti: " + ex.Message);
-                
-                // In caso di errore, pulisce la lista dei suggerimenti
+
                 lbNomiSimili.Items.Clear();
+            }
+            finally
+            {
+                
+                if (dbConn != null && dbConn.State == ConnectionState.Open)
+                {
+                    dbConn.Close();
+                }
             }
         }
 
         private void lbNomiSimili_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if(lbNomiSimili.SelectedIndices.Count == 1)
+            if (lbNomiSimili.SelectedIndices.Count == 1)
             {
                 int NomeSelezionato = lbNomiSimili.SelectedIndex;
                 tbGiocatore1.Text = lbNomiSimili.Items[NomeSelezionato].ToString();
-
             }
-            
-
         }
+
 
 
     }
