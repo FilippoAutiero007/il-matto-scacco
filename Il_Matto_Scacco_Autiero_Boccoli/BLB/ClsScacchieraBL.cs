@@ -4,12 +4,71 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using MySqlConnector;
+using System.Data;
 using System.Drawing;
 
 namespace Il_Matto_Scacco_Autiero_Boccoli
 {
     static class ClsScacchieraBL
-    {        
+    {
+        private static int idPezzoCounter = 1;
+        private static MySqlConnection dbConn;
+        internal static ClsCasellaDL[,] CreaScacchieraClassica(int dimensioneX, int dimensioneY)
+        {
+            ClsCasellaDL[,] Scacchiera = CreaScacchieraCaselle(dimensioneX, dimensioneY);
+            List<Panel> listaPannelli = TrovaListaPannelliBianco(new ClsScacchieraDL(dimensioneX, dimensioneY));
+            try
+            {
+                if (dbConn == null && dbConn.State != ConnectionState.Open)
+                {
+                    dbConn = new MySqlConnection(Properties.Settings.Default.DbConnStr);
+                    dbConn.Open();
+                }
+
+                int idScacchiera = SalvaScacchieraNelDatabase(dbConn, dimensioneX, dimensioneY);
+                AggiungiAlfieri(ref Scacchiera, dbConn);
+                AggiungiCavalli(ref Scacchiera, dbConn);
+                AggiungiTorri(ref Scacchiera, dbConn);
+                AggiungiPedoni(ref Scacchiera, dbConn);
+                AggiungiRegine(ref Scacchiera, dbConn);
+                AggiungiRe(ref Scacchiera, dbConn);
+                SalvaCaselleNelDB(listaPannelli, idScacchiera, dbConn);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Errore durante il salvataggio dei pezzi: " + ex.Message);
+            }
+            finally
+            {
+                if (dbConn != null && dbConn.State == ConnectionState.Open)
+                {
+                    dbConn.Close();
+                }
+            }
+            return Scacchiera;
+        }
+        private static void SalvaPezzoNelDatabase(MySqlConnection dbConn, string tipo, Program.eColore colore, string posizione)
+        {
+            try
+            {
+                string queryPezzo = "INSERT INTO pezzo (ID, Posizione, colore, `in gioco`, Tipo, Visibile, `Ricarica abilitata`) VALUES (@id, @posizione, @colore, @inGioco, @tipo, @visibile, @ricaricaAbilitata)";
+                MySqlCommand cmd = new MySqlCommand(queryPezzo, dbConn);
+                cmd.Parameters.AddWithValue("@id", idPezzoCounter++);
+                cmd.Parameters.AddWithValue("@posizione", posizione);
+                cmd.Parameters.AddWithValue("@colore", colore.ToString());
+                cmd.Parameters.AddWithValue("@inGioco", 1);
+                cmd.Parameters.AddWithValue("@tipo", tipo);
+                cmd.Parameters.AddWithValue("@visibile", 1);
+                cmd.Parameters.AddWithValue("@ricaricaAbilitata", 1);
+                cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Errore durante il salvataggio del pezzo: " + ex.Message);
+            }
+        }
+
         internal static List<Panel> TrovaListaPannelliBianco(ClsScacchieraDL Scacchiera)
         {
             List<Panel> ListaPannelli = new List<Panel>();
@@ -44,22 +103,43 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 
             return ListaPannelli;
         }
-
-        internal static ClsCasellaDL[,] CreaScacchieraClassica(int dimensioneX, int dimensioneY)
+        internal static void SalvaCaselleNelDB(List<Panel> listaPannelli, int idScacchiera, MySqlConnection connessione)
         {
-            ClsCasellaDL[,] Scacchiera = CreaScacchieraCaselle(dimensioneX, dimensioneY);
+            foreach (Panel pannello in listaPannelli)
+            {
+                string posizione = pannello.Name.Replace("Casella", "");
+                char colonnaChar = posizione[0];
+                int riga = int.Parse(posizione.Substring(1));
+                int colonna = colonnaChar - 'A' + 1;
+                string colore = pannello.BackColor == Color.White ? "bianco" : "nero";
+                string modificatore = "Normale";
 
-            AggiungiPedoni(ref Scacchiera);
-            AggiungiTorri(ref Scacchiera);
-            AggiungiCavalli(ref Scacchiera);
-            AggiungiAlfieri(ref Scacchiera);
-            AggiungiRegine(ref Scacchiera);
-            AggiungiRe(ref Scacchiera);
-            return Scacchiera;
+                using (MySqlCommand cmd = new MySqlCommand())
+                {
+                    cmd.Connection = connessione;
+
+                    // Inserimento nella tabella `casella`
+                    cmd.CommandText = @"INSERT INTO casella (posizione, Colonna, Riga, colore, modificatore) VALUES (@posizione, @colonna, @riga, @colore, @modificatore)";
+                    cmd.Parameters.AddWithValue("@posizione", posizione);
+                    cmd.Parameters.AddWithValue("@colonna", colonna);
+                    cmd.Parameters.AddWithValue("@riga", riga);
+                    cmd.Parameters.AddWithValue("@colore", colore);
+                    cmd.Parameters.AddWithValue("@modificatore", modificatore);
+                    cmd.ExecuteNonQuery();
+
+                    // Inserimento nella tabella `comporre`
+                    cmd.CommandText = @"INSERT INTO comporre (ScacchieraID, casellaPosizione) VALUES (@scacchieraID, @posizione)";
+                    cmd.Parameters.Clear();
+                    cmd.Parameters.AddWithValue("@scacchieraID", idScacchiera);
+                    cmd.Parameters.AddWithValue("@posizione", posizione);
+                    cmd.ExecuteNonQuery();
+                }
+            }
         }
 
 
-        private static void AggiungiAlfieri(ref ClsCasellaDL[,] scacchiera)
+
+        private static void AggiungiAlfieri(ref ClsCasellaDL[,] scacchiera, MySqlConnection dbConn)
         {
             Program.eColore ColoreAlfiere = Program.eColore.Bianco;
             for (int i = 0; i < 10; i = i += 7)
@@ -67,12 +147,13 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                 for (int j = 2; j < 7; j = j += 3)
                 {
                     scacchiera[i, j].PezzoOspitato = new ClsAlfiereDL(true, ColoreAlfiere);
+                    SalvaPezzoNelDatabase(dbConn, "Alfiere", ColoreAlfiere, $"({i},{j})");
                 }
                 ColoreAlfiere = Program.eColore.Nero;
             }
         }
 
-        private static void AggiungiCavalli(ref ClsCasellaDL[,] scacchiera)
+        private static void AggiungiCavalli(ref ClsCasellaDL[,] scacchiera, MySqlConnection dbConn)
         {
             Program.eColore ColoreCavallo = Program.eColore.Bianco;
             for (int i = 0; i < 10; i = i += 7)
@@ -80,12 +161,13 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                 for (int j = 1; j < 7; j = j += 5)
                 {
                     scacchiera[i, j].PezzoOspitato = new ClsCavalloDL(true, ColoreCavallo);
+                    SalvaPezzoNelDatabase(dbConn, "Cavallo", ColoreCavallo, $"({i},{j})");
                 }
                 ColoreCavallo = Program.eColore.Nero;
             }
         }
 
-        private static void AggiungiTorri(ref ClsCasellaDL[,] scacchiera)
+        private static void AggiungiTorri(ref ClsCasellaDL[,] scacchiera, MySqlConnection dbConn)
         {
             Program.eColore ColoreTorre = Program.eColore.Bianco;
             for (int i = 0; i < 10; i = i += 7)
@@ -93,12 +175,13 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                 for (int j = 0; j < 8; j = j += 7)
                 {
                     scacchiera[i, j].PezzoOspitato = new ClsTorreDL(true, ColoreTorre);
+                    SalvaPezzoNelDatabase(dbConn, "Torre", ColoreTorre, $"({i},{j})");
                 }
                 ColoreTorre = Program.eColore.Nero;
             }
         }
 
-        private static void AggiungiPedoni(ref ClsCasellaDL[,] scacchiera)
+        private static void AggiungiPedoni(ref ClsCasellaDL[,] scacchiera, MySqlConnection dbConn)
         {
             Program.eColore ColorePedone = Program.eColore.Bianco;
             for (int i = 1; i < 8; i += 5)
@@ -106,27 +189,30 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                 for (int j = 0; j < 8; j++)
                 {
                     scacchiera[i, j].PezzoOspitato = new ClsPedoneDL(true, ColorePedone);
+                    SalvaPezzoNelDatabase(dbConn, "Pedone", ColorePedone, $"({i},{j})");
                 }
                 ColorePedone = Program.eColore.Nero;
             }
         }
 
-        private static void AggiungiRegine(ref ClsCasellaDL[,] scacchiera)
+        private static void AggiungiRegine(ref ClsCasellaDL[,] scacchiera, MySqlConnection dbConn)
         {
             Program.eColore ColoreRegina = Program.eColore.Bianco;
             for (int i = 0; i < 10; i = i += 7)
             {
                 scacchiera[i, 4].PezzoOspitato = new ClsReginaDL(true, ColoreRegina);
+                SalvaPezzoNelDatabase(dbConn, "Regina", ColoreRegina, $"({i},{4})");
                 ColoreRegina = Program.eColore.Nero;
             }
         }
 
-        private static void AggiungiRe(ref ClsCasellaDL[,] scacchiera)
+        private static void AggiungiRe(ref ClsCasellaDL[,] scacchiera, MySqlConnection dbConn)
         {
             Program.eColore ColoreRe = Program.eColore.Bianco;
             for (int i = 0; i < 10; i = i += 7)
             {
                 scacchiera[i, 3].PezzoOspitato = new ClsReDL(true, ColoreRe);
+                SalvaPezzoNelDatabase(dbConn, "Re", ColoreRe, $"({i},{3})");
                 ColoreRe = Program.eColore.Nero;
             }
         }
@@ -150,7 +236,25 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 
             return Scacchiera;
         }
+        private static int SalvaScacchieraNelDatabase(MySqlConnection dbConn, int dimensioneX, int dimensioneY)
+        {
+            int idScacchiera = -1;
+            try
+            {
+                string query = "INSERT INTO scacchiera (Nome, DataCreazione) VALUES (@nome, @dataCreazione); SELECT LAST_INSERT_ID();";
+                MySqlCommand cmd = new MySqlCommand(query, dbConn);
+                cmd.Parameters.AddWithValue("@dimensioneX", dimensioneX);
+                cmd.Parameters.AddWithValue("@dimensioneY", dimensioneY);
+                idScacchiera = Convert.ToInt32(cmd.ExecuteScalar());
 
+                idScacchiera = Convert.ToInt32(cmd.ExecuteScalar());
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Errore durante la creazione della scacchiera: " + ex.Message);
+            }
+            return idScacchiera;
+        }
         //internal static List<Panel> TrovaListaPannelliNero(ClsScacchieraDL Scacchiera)
         //{
         //    List<Panel> ListaPannelli = new List<Panel>();
