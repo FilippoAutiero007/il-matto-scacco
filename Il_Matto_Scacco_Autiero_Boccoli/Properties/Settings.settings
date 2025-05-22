@@ -3,7 +3,7 @@
   <Profiles />
   <Settings>
     <Setting Name="DbConnStr" Type="System.String" Scope="User">
-      <Value Profile="(Default)">server=localhost;user=root;password=root;database=il matto scacco</Value>
+      <Value Profile="(Default)">server=localhost;user=root;password=root;database=il_matto_scacco</Value>
     </Setting>
   </Settings>
 </SettingsFile>

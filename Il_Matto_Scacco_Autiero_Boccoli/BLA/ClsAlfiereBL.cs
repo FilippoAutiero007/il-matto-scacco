@@ -32,7 +32,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                         return false;
                     PosizionePuntata = Scacchiera.Scacchiera[Riga,Colonna].Posizione;
                 }
-                return true;
+                return true;                
             }
         }
 

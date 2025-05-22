@@ -22,18 +22,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         #region PROPRIETA'
         public bool InGioco { get => _inGioco; set => _inGioco = value; }
         internal Program.eColore Colore { get => _colore; set => _colore = value; }
-        //public ClsCasellaDL Posizione
-        //{
-        //    get
-        //    {
-        //        return _posizione;
-        //    }
-        //    set
-        //    {
-        //        _posizione = value;
-        //        //Forse da cambiare, mettere un controllo se la mossa sarà possibile
-        //    }
-        //}
+
         #endregion
     }
 }

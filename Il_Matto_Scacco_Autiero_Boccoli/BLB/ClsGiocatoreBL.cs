@@ -9,7 +9,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
     static class ClsGiocatoreBL
     {
         /// <summary>
-        /// 
+        /// La mossa che il giocatore prova ad eseguire
         /// </summary>
         /// <param name="PosizioneDiPartenza">Casella da dove la mossa parte</param>
         /// <param name="PosizioneDiArrivo">Casella di destinazione della mossa</param>

@@ -29,20 +29,20 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             InitializeComponent();
             this.Partita = Partita;
             TrunoDel = Program.eColore.Bianco;
-            ListaPannelli = (ClsScacchieraBL.TrovaListaPannelliBianco(Partita.Scacchiera));
+            ListaPannelli = (ClsScacchieraBL.TrovaListaPannelli(Partita.Scacchiera, Program.eColore.Bianco));//Colore bianco fisso perchè per ora non c'è la scacchiera dal POV del nero
             CreaScachieraDiPanel(ListaPannelli);
-            GeneraPezzi();
+            GeneraPbPezzi();
         }
 
         //Funzione che crea tutte le PictureBox dei pezzi
-        private void GeneraPezzi()
+        private void GeneraPbPezzi()
         {
-            CreaPedoni();
-            CreaCavalli();
-            CreaAlfieri();
-            CreaRegine();
-            CreaTorri();
-            CreaRe();
+            CreaPbPedoni();
+            CreaPbCavalli();
+            CreaPbAlfieri();
+            CreaPbRegine();
+            CreaPbTorri();
+            CreaPbRe();
         }
 
         private void CreaScachieraDiPanel(List<Panel> ListaPanneli)
@@ -144,7 +144,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         #endregion
 
         #region METODI_GENERAZIONE_PICTURE_BOX_PEZZI
-        private void CreaPedoni()
+        private void CreaPbPedoni()
         {
 
             char _LetteraColonna;
@@ -171,7 +171,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             }
             
         }       
-        private void CreaCavalli()
+        private void CreaPbCavalli()
         {
             char _LetteraColonna;
             //Creo i 4 Cavalli
@@ -200,7 +200,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             }
         }
 
-        private void CreaAlfieri()
+        private void CreaPbAlfieri()
         {
             char _LetteraColonna;
             //Creo i 4 alfieri
@@ -228,7 +228,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             }
         }
 
-        private void CreaTorri()
+        private void CreaPbTorri()
         {
             char _LetteraColonna = 'A';
             //Creo le 4 Torri
@@ -256,7 +256,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             }
         }
 
-        private void CreaRegine()
+        private void CreaPbRegine()
         {
             char _LetteraColonna = 'D';
             //Creo le Regine
@@ -277,7 +277,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                 pnl.Controls.Add(pb);
             }
         }
-        private void CreaRe()
+        private void CreaPbRe()
         {
             char _LetteraColonna = 'E';
             //Creo i Re

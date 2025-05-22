@@ -25,7 +25,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("server=localhost;user=root;password=root;database=il matto scacco")]
+        [global::System.Configuration.DefaultSettingValueAttribute("server=localhost;user=root;password=root;database=il_matto_scacco")]
         public string DbConnStr {
             get {
                 return ((string)(this["DbConnStr"]));
