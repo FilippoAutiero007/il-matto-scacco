@@ -1,93 +1,74 @@
 # IL MATTO SCACCO
 
+**Il Matto Scacco** e un gioco di scacchi innovativo sviluppato in C# con Windows Forms (.NET Framework) da Autiero e Boccoli. Rispetto agli scacchi tradizionali, introduce nuovi pezzi speciali, caselle con effetti, modalita di gioco alternative e connessione a database MySQL.
 
+## Autori
 
-## Getting started
+- **Filippo Autiero**
+- **Boccoli**
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Repository GitHub
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+Questo repository e stato migrato da GitLab a GitHub. Contiene il sorgente del gioco con le classi (versione BLA/BLB/DLA/DLB).
 
-## Add your files
+## Stato del progetto
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+- **Versione con classi (questa repo):** NON funzionante. Il codice e strutturato con una architettura a 3 livelli (BLA/BLB business logic, DLA/DLB data layer) ma il gioco non e completo e non parte.
+- **Versione senza classi (archivio):** FUNZIONANTE. Il gioco si avvia e si puo giocare, ma **la classifica (leaderboard) non funziona** a causa di problemi di connessione al database MySQL.
+- **Versione Portable (releases/Portable/):** Build eseguibile pronta all'uso, stessa situazione della versione senza classi.
+
+## Struttura del repository
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/IL-MattoScacco/il-matto-scacco.git
-git branch -M main
-git push -uf origin main
+├── Il_Matto_Scacco_Autiero_Boccoli/    # Sorgente C# del progetto
+│   ├── BLA/                            # Business Logic - Set A (Alfiere, Cavallo, Centauro, ...)
+│   ├── BLB/                            # Business Logic - Set B (Assassina, Avamposto, ...)
+│   ├── DLA/                            # Data Layer - Set A
+│   ├── DLB/                            # Data Layer - Set B
+│   ├── Frm*.cs                         # Forms dell'interfaccia utente
+│   └── Resources/                      # Immagini e risorse grafiche
+├── releases/
+│   ├── Portable/                       # Build eseguibile portatile
+│   ├── Versione_con_classi/            # ZIP con documentazione e DB (versione con classi)
+│   └── Versione_senza_classi/          # ZIP della versione funzionante senza classi
+├── archivio/                           # Altri archivi e versioni di backup
+├── Il_Matto_Scacco_Autiero_Boccoli.sln # File di soluzione Visual Studio
+├── packages.config                     # Dipendenze NuGet
+└── README.md
 ```
 
-## Integrate with your tools
+## Pezzi speciali
 
-- [ ] [Set up project integrations](https://gitlab.com/IL-MattoScacco/il-matto-scacco/-/settings/integrations)
+### Set A
+Centauro, Fortezza, GuardianoDelTempo, Imperatore, Ipnotista, Pegaso, ReSpeciale
 
-## Collaborate with your team
+### Set B
+Assassina, Avamposto, Curatrice, Giullare, Illusionista, Ombra, Portabandiera, Soldato, Visionario
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+## Modalita di gioco
 
-## Test and Deploy
+- Classica
+- Dinamica
+- Innovativa
+- A tempo
+- Facilitata
 
-Use the built-in continuous integration in GitLab.
+## Requisiti
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+- .NET Framework (specificato nel file .sln)
+- MySQL Server (per la classifica e salvataggio dati)
+- Visual Studio (per compilare il progetto)
 
-***
+## Come eseguire
 
-# Editing this README
+1. Aprire `Il_Matto_Scacco_Autiero_Boccoli.sln` con Visual Studio.
+2. Ripristinare i pacchetti NuGet.
+3. Compilare ed eseguire (F5).
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+Per la versione funzionante, estrarre `releases/Versione_senza_classi/` ed eseguire il .exe.
 
-## Suggestions for a good README
+## Problemi noti
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+- La classifica (FrmClassifica) non si connette al database MySQL.
+- La versione con classi (BLA/BLB/DLA/DLB) non e completa e non si avvia correttamente.
+- Il progetto originale era ospitato su GitLab ed e stato spostato su GitHub per continuita.

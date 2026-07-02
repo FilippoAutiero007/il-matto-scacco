@@ -1,17 +1,43 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
 
-.vs/Il_Matto_Scacco_Autiero_Boccoli/v15/
+# Build results
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
 
+# NuGet packages
+packages/
+*.nupkg
+**/[Pp]ackages/*/
 
-Il_Matto_Scacco_Autiero_Boccoli/obj/Debug/
+# Project-specific
+Il_Matto_Scacco_Autiero_Boccoli/obj/
+Il_Matto_Scacco_Autiero_Boccoli/bin/
 
-
-*.cache
-
-.vs/Il_Matto_Scacco_Autiero_Boccoli/v15/Server/sqlite3/db.lock
-
-.vs/Il_Matto_Scacco_Autiero_Boccoli/v15/
-
+# Cache files
 *.cache
+*.db
+db.lock
 
-
+# Executables
 *.exe
+*.dll
+*.pdb
+
+# Large zip archives (upload manually to GitHub Releases)
+*.zip
