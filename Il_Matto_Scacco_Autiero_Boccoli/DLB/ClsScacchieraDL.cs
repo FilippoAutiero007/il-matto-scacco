@@ -16,9 +16,21 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         #endregion
 
         #region PROPRIETA'
-        public int DimensioneY { get => _dimensioneY; set => _dimensioneY = value; }
-        public int DimensioneX { get => _dimensioneX; set => _dimensioneX = value; }
-        internal ClsCasellaDL[,] Scacchiera { get => _scacchiera; set => _scacchiera = value; }
+        public int DimensioneY
+        {
+            get { return _dimensioneY; }
+            set { _dimensioneY = value; }
+        }
+        public int DimensioneX
+        {
+            get { return _dimensioneX; }
+            set { _dimensioneX = value; }
+        }
+        internal ClsCasellaDL[,] Scacchiera
+        {
+            get { return _scacchiera; }
+            set { _scacchiera = value; }
+        }
         #endregion
 
         public ClsScacchieraDL(int DimensioneX, int DimensioneY)

@@ -1,11 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Il_Matto_Scacco_Autiero_Boccoli
@@ -15,6 +8,16 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         public FrmVittoria()
         {
             InitializeComponent();
+        }
+
+        public FrmVittoria(string nomeVincitore, string nomeVinto) : this()
+        {
+            lbVincitore.Text = nomeVincitore + " HA VINTO!";
+        }
+
+        private void btMenu_Click(object sender, EventArgs e)
+        {
+            Close();
         }
     }
 }

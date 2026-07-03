@@ -37,8 +37,16 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             }
         }
 
-        public int PartiteVinte { get => _partiteVinte; set => _partiteVinte = value; }
-        public int Energia { get => _energia; set => _energia = value; }
+        public int PartiteVinte
+        {
+            get { return _partiteVinte; }
+            set { _partiteVinte = value; }
+        }
+        public int Energia
+        {
+            get { return _energia; }
+            set { _energia = value; }
+        }
         #endregion
     }
 }

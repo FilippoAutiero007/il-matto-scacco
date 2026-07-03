@@ -22,9 +22,21 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         #endregion
 
         #region Proprieta
-        public ClsScacchieraDL Scacchiera { get => _scacchiera; set => _scacchiera = value; }
-        internal ClsGiocatoreDL Giocatore1 { get => _giocatore1; set => _giocatore1 = value; }
-        internal ClsGiocatoreDL Giocatore2 { get => _giocatore2; set => _giocatore2 = value; }
+        public ClsScacchieraDL Scacchiera
+        {
+            get { return _scacchiera; }
+            set { _scacchiera = value; }
+        }
+        internal ClsGiocatoreDL Giocatore1
+        {
+            get { return _giocatore1; }
+            set { _giocatore1 = value; }
+        }
+        internal ClsGiocatoreDL Giocatore2
+        {
+            get { return _giocatore2; }
+            set { _giocatore2 = value; }
+        }
         #endregion
     }
 }

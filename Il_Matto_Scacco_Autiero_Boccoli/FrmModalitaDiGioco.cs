@@ -17,34 +17,35 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             InitializeComponent();
         }
 
+        private void AvviaPartita(string modalita)
+        {
+            FrmInserisciNomi frmInserisciNomi = new FrmInserisciNomi(modalita);
+            frmInserisciNomi.ShowDialog();
+        }
+
         private void PbModalitaFacilitata_Click(object sender, EventArgs e)
         {
-            FrmInserisciNomi frmInserisciNomi = new FrmInserisciNomi();
-            frmInserisciNomi.ShowDialog();
+            AvviaPartita("Facilitata");
         }
 
         private void PbModalitaTempo_Click(object sender, EventArgs e)
         {
-            FrmInserisciNomi frmInserisciNomi = new FrmInserisciNomi();
-            frmInserisciNomi.ShowDialog();
+            AvviaPartita("Tempo");
         }
 
         private void PbModalitaClassica_Click(object sender, EventArgs e)
         {
-            FrmInserisciNomi frmInserisciNomi = new FrmInserisciNomi();
-            frmInserisciNomi.ShowDialog();
+            AvviaPartita("Classica");
         }
 
         private void PbModalitaDinamica_Click(object sender, EventArgs e)
         {
-            FrmInserisciNomi frmInserisciNomi = new FrmInserisciNomi();
-            frmInserisciNomi.ShowDialog();
+            AvviaPartita("Dinamica");
         }
 
         private void PbModalitaInnovativa_Click(object sender, EventArgs e)
         {
-            FrmInserisciNomi frmInserisciNomi = new FrmInserisciNomi();
-            frmInserisciNomi.ShowDialog();
+            AvviaPartita("Innovativa");
         }
     }
 }

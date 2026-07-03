@@ -28,11 +28,31 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 
         #endregion
         #region PROPRIETA'
-        public int Riga { get => _riga; set => _riga = value; }
-        public int Colonna { get => _colonna; set => _colonna = value; }
-        internal Program.eTipoCasella Tipo { get => _tipo; set => _tipo = value; }
-        public string Posizione { get => _posizione; set => _posizione = value; }
-        internal Program.eColore Colore { get => _colore; set => _colore = value; }
+        public int Riga
+        {
+            get { return _riga; }
+            set { _riga = value; }
+        }
+        public int Colonna
+        {
+            get { return _colonna; }
+            set { _colonna = value; }
+        }
+        internal Program.eTipoCasella Tipo
+        {
+            get { return _tipo; }
+            set { _tipo = value; }
+        }
+        public string Posizione
+        {
+            get { return _posizione; }
+            set { _posizione = value; }
+        }
+        internal Program.eColore Colore
+        {
+            get { return _colore; }
+            set { _colore = value; }
+        }
         public ClsPezzoDL PezzoOspitato
         {
             set

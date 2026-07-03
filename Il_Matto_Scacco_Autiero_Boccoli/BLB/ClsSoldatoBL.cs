@@ -15,41 +15,27 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             int Riga = Posizione.Riga;
             int NuovaRiga = NuovaPosizione.Riga;
 
-            //In base al colore del pedone il suo spostamento sarà verso l'alto o il basso
-            int Spostameto = SoldatoDaMuovere.Colore == Program.eColore.Bianco ? 1 : -1;
+            int Spostamento = SoldatoDaMuovere.Colore == Program.eColore.Bianco ? 1 : -1;
 
-
-            if (Colonna == NuovaColonna) //Il pedone si sta spostando verticalmente
+            if (Colonna == NuovaColonna)
             {
-                int DifferenzaRiga = Posizione.Riga.CompareTo(NuovaPosizione.Riga);
-                if (DifferenzaRiga == Spostameto)
-                {
-                    if (NuovaPosizione.Riga == Posizione.Riga + (Spostameto * 2))
-                    {
-                        if (SoldatoDaMuovere.MossaLungaDisponibile) //Probabilmente sbagliato qui
-                            return false;
-                        else
-                            return true;
-                    }
-                    else if (NuovaRiga == Riga + Spostameto)
-                        return true;
-                    else
-                        return false;
-                }
+                if (Scacchiera.Scacchiera[NuovaRiga, NuovaColonna].PezzoOspitato != null)
+                    return false;
+
+                int DifferenzaRiga = NuovaPosizione.Riga.CompareTo(Posizione.Riga);
+                if (DifferenzaRiga != Spostamento)
+                    return false;
+
+                if (NuovaRiga == Riga + (Spostamento * 2))
+                    return SoldatoDaMuovere.MossaLungaDisponibile;
+                else if (NuovaRiga == Riga + Spostamento)
+                    return true;
                 else
                     return false;
             }
-            else if (Scacchiera.Scacchiera[NuovaRiga, NuovaColonna].PezzoOspitato != null)
+            else if (Math.Abs(NuovaColonna - Colonna) == 1 && NuovaRiga == Riga + Spostamento && Scacchiera.Scacchiera[NuovaRiga, NuovaColonna].PezzoOspitato != null)
             {
-                if (NuovaColonna == Colonna + Spostameto)
-                {
-                    if (NuovaRiga == Riga + Spostameto)
-                        return true;
-                    else
-                        return false;
-                }
-                else
-                    return false;
+                return true;
             }
             else
                 return false;

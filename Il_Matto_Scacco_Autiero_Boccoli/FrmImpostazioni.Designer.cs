@@ -45,6 +45,7 @@
             this.chbEffettiSonori.TabIndex = 7;
             this.chbEffettiSonori.Text = "EFETTI SONORI";
             this.chbEffettiSonori.UseVisualStyleBackColor = false;
+            this.chbEffettiSonori.CheckedChanged += new System.EventHandler(this.chbEffettiSonori_CheckedChanged);
             // 
             // chbMusica
             // 
@@ -58,6 +59,7 @@
             this.chbMusica.TabIndex = 6;
             this.chbMusica.Text = "MUSICA";
             this.chbMusica.UseVisualStyleBackColor = false;
+            this.chbMusica.CheckedChanged += new System.EventHandler(this.chbMusica_CheckedChanged);
             // 
             // btRegole
             // 
@@ -68,6 +70,7 @@
             this.btRegole.TabIndex = 5;
             this.btRegole.Text = "REGOLE";
             this.btRegole.UseVisualStyleBackColor = true;
+            this.btRegole.Click += new System.EventHandler(this.btRegole_Click);
             // 
             // FrmImpostazioni
             // 

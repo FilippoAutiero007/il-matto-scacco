@@ -1,0 +1,264 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{B4A4B328-CC7F-4395-9597-ED36A8A9F8DC}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Il_Matto_Scacco_Autiero_Boccoli</RootNamespace>
+    <AssemblyName>Il_Matto_Scacco_Autiero_Boccoli</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="FrmInserisciNomi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmInserisciNomi.Designer.cs">
+      <DependentUpon>FrmInserisciNomi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmMenu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmMenu.Designer.cs">
+      <DependentUpon>FrmMenu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmArmadietto.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmArmadietto.Designer.cs">
+      <DependentUpon>FrmArmadietto.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmClassifica.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmClassifica.Designer.cs">
+      <DependentUpon>FrmClassifica.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmImpostazioni.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmImpostazioni.Designer.cs">
+      <DependentUpon>FrmImpostazioni.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmModalitaGioco.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmModalitaGioco.Designer.cs">
+      <DependentUpon>FrmModalitaGioco.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmPromozione.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmPromozione.Designer.cs">
+      <DependentUpon>FrmPromozione.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSpazioDiGioco.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmSpazioDiGioco.Designer.cs">
+      <DependentUpon>FrmSpazioDiGioco.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmTutorial.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmTutorial.Designer.cs">
+      <DependentUpon>FrmTutorial.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmVittoria.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmVittoria.Designer.cs">
+      <DependentUpon>FrmVittoria.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="FrmArmadietto.resx">
+      <DependentUpon>FrmArmadietto.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmClassifica.resx">
+      <DependentUpon>FrmClassifica.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmImpostazioni.resx">
+      <DependentUpon>FrmImpostazioni.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmInserisciNomi.resx">
+      <DependentUpon>FrmInserisciNomi.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmMenu.resx">
+      <DependentUpon>FrmMenu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmModalitaGioco.resx">
+      <DependentUpon>FrmModalitaGioco.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmPromozione.resx">
+      <DependentUpon>FrmPromozione.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSpazioDiGioco.resx">
+      <DependentUpon>FrmSpazioDiGioco.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmTutorial.resx">
+      <DependentUpon>FrmTutorial.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmVittoria.resx">
+      <DependentUpon>FrmVittoria.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <SubType>Designer</SubType>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\MENU.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\MODALITA FACILITATA.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\MODALITA A TEMPO.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\MODALITA DINAMICA.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\MODALITA INNOVATIVA.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\MODALITA CLASSICA.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\pedone nero.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\MenuRe.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ScacchieraRossa.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ScacchieraVerde.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ScacchieraDefault.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Classifica.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Impostazioni.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ModalitaDiGioco.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ModalitaFacilitata.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ModalitaClassica.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Regole.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\scacchiere.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\InserireNomi.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ScacchieraBlu.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Pomozione.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ModalitaFacilitata1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ModalitaTempo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ModalitaInnovativa.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ModalitaDinamica.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ModalitaDinamica1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ModalitaDinamica2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ModalitaDinamica3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ModalitaInnovativa1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ModalitaClassica1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ModalitaFacilitata2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ModalitaTempo1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Vittoria.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

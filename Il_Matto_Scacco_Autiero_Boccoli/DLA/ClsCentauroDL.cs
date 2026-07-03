@@ -18,7 +18,11 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 
         #endregion
         #region Proprieta
-        public bool DirezioneAvanti { get => direzioneAvanti; set => direzioneAvanti = value; }
+        public bool DirezioneAvanti
+        {
+            get { return direzioneAvanti; }
+            set { direzioneAvanti = value; }
+        }
 
         #endregion
     }

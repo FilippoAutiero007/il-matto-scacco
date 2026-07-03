@@ -15,58 +15,99 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         /// <param name="PosizioneDiArrivo">Casella di destinazione della mossa</param>
         /// <param name="Giocatore">Il giocatore che esegue la mossa</param>
         /// <param name="Scacchiera">La scacchiera dove la mossa viene fatta</param>
-        static public void Mossa(ClsCasellaDL PosizioneDiPartenza, ClsCasellaDL PosizioneDiArrivo, ClsGiocatoreDL Giocatore, ClsScacchieraDL Scacchiera)
+        static public bool Mossa(ClsCasellaDL PosizioneDiPartenza, ClsCasellaDL PosizioneDiArrivo, ClsGiocatoreDL Giocatore, ClsScacchieraDL Scacchiera)
         {
             ClsPezzoDL PezzoDaMuovere = PosizioneDiPartenza.PezzoOspitato;
-            bool MossaPossibile = false;
+            if (PezzoDaMuovere == null)
+                throw new Exception("Nessun pezzo in questa casella");
+
             if (PezzoDaMuovere is ClsPedoneDL)
             {
-                if(ClsPedoneBL.MossaDelPedonePossibile((ClsPedoneDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera))
-                {                    
-                    try
-                    {
-                        EseguiPercorso(PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera, PezzoDaMuovere);
-                    }
-                    catch (Exception ex)
-                    {
-                        throw ex;
-                    }
-                    ((ClsPedoneDL)PosizioneDiPartenza.PezzoOspitato).MossaLungaDisponibile = false; //Tolgo la doppia mossa dalle disponibili del pedone
-                    //Se nulla ha provocato eccezioni, eseguo la mossa da codice
+                if (ClsPedoneBL.MossaDelPedonePossibile((ClsPedoneDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera))
+                {
+                    EseguiPercorso(PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera, PezzoDaMuovere);
+                    ((ClsPedoneDL)PezzoDaMuovere).MossaLungaDisponibile = false;
                     Program.EseguiMossa(PosizioneDiPartenza, PosizioneDiArrivo, Giocatore, Scacchiera);
-                    
+                    return true;
+                }
+            }
+            else if (PezzoDaMuovere is ClsSoldatoDL)
+            {
+                if (ClsSoldatoBL.MossaDelSoldatoPossibile((ClsSoldatoDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera))
+                {
+                    EseguiPercorso(PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera, PezzoDaMuovere);
+                    ((ClsSoldatoDL)PezzoDaMuovere).MossaLungaDisponibile = false;
+                    Program.EseguiMossa(PosizioneDiPartenza, PosizioneDiArrivo, Giocatore, Scacchiera);
+                    return true;
+                }
+            }
+            else if (PezzoDaMuovere is ClsAlfiereDL)
+            {
+                if (ClsAlfiereBL.MossaDellAlfierePossibile((ClsAlfiereDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera))
+                {
+                    EseguiPercorso(PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera, PezzoDaMuovere);
+                    Program.EseguiMossa(PosizioneDiPartenza, PosizioneDiArrivo, Giocatore, Scacchiera);
+                    return true;
+                }
+            }
+            else if (PezzoDaMuovere is ClsTorreDL)
+            {
+                if (ClsTorreBL.MossaDellaTorrePossibile((ClsTorreDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera))
+                {
+                    EseguiPercorso(PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera, PezzoDaMuovere);
+                    Program.EseguiMossa(PosizioneDiPartenza, PosizioneDiArrivo, Giocatore, Scacchiera);
+                    return true;
+                }
+            }
+            else if (PezzoDaMuovere is ClsReginaDL)
+            {
+                if (ClsReginaBL.MossaDellaReginaPossibile((ClsReginaDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera))
+                {
+                    EseguiPercorso(PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera, PezzoDaMuovere);
+                    Program.EseguiMossa(PosizioneDiPartenza, PosizioneDiArrivo, Giocatore, Scacchiera);
+                    return true;
                 }
             }
             else if (PezzoDaMuovere is ClsCavalloDL)
             {
-                MossaPossibile = ClsCavalloBL.MossaDelCavalloPossibile((ClsCavalloDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
-            }
-            else if (PezzoDaMuovere is ClsAlfiereDL)
-            {
-                MossaPossibile = ClsAlfiereBL.MossaDellAlfierePossibile((ClsAlfiereDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
-            }
-            else if (PezzoDaMuovere is ClsTorreDL)
-            {
-                MossaPossibile = ClsTorreBL.MossaDellaTorrePossibile((ClsTorreDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
-            }
-            else if (PezzoDaMuovere is ClsReginaDL)
-            {
-                MossaPossibile = ClsReginaBL.MossaDellaReginaPossibile((ClsReginaDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
+                if (ClsCavalloBL.MossaDelCavalloPossibile((ClsCavalloDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera))
+                {
+                    VerificaDestinazione(PosizioneDiArrivo, PezzoDaMuovere);
+                    Program.EseguiMossa(PosizioneDiPartenza, PosizioneDiArrivo, Giocatore, Scacchiera);
+                    return true;
+                }
             }
             else if (PezzoDaMuovere is ClsReDL)
             {
-                MossaPossibile = ClsReBL.MossaDelRePossibile((ClsReDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
+                if (ClsReBL.MossaDelRePossibile((ClsReDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera))
+                {
+                    VerificaDestinazione(PosizioneDiArrivo, PezzoDaMuovere);
+                    Program.EseguiMossa(PosizioneDiPartenza, PosizioneDiArrivo, Giocatore, Scacchiera);
+                    return true;
+                }
             }
             else if (PezzoDaMuovere is ClsPegasoDL)
             {
-                MossaPossibile = ClsPegasoBL.MossaDelPegasoPossibile((ClsPegasoDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
+                if (ClsPegasoBL.MossaDelPegasoPossibile((ClsPegasoDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera))
+                {
+                    VerificaDestinazione(PosizioneDiArrivo, PezzoDaMuovere);
+                    Program.EseguiMossa(PosizioneDiPartenza, PosizioneDiArrivo, Giocatore, Scacchiera);
+                    return true;
+                }
             }
-            else if (PezzoDaMuovere is ClsSoldatoDL)
-            {
-                MossaPossibile = ClsSoldatoBL.MossaDelSoldatoPossibile((ClsSoldatoDL)PezzoDaMuovere, PosizioneDiPartenza, PosizioneDiArrivo, Scacchiera);
-            }
+            else
+                throw new Exception("Pezzo non riconosciuto");
 
-            
+            return false;
+        }
+
+        private static void VerificaDestinazione(ClsCasellaDL PosizioneDiArrivo, ClsPezzoDL PezzoDaMuovere)
+        {
+            if (PosizioneDiArrivo.PezzoOspitato != null)
+            {
+                if (PosizioneDiArrivo.PezzoOspitato.Colore == PezzoDaMuovere.Colore)
+                    throw new Exception("Alleato");
+            }
         }
 
         private static void EseguiPercorso(ClsCasellaDL PosizioneDiPartenza, ClsCasellaDL PosizioneDiArrivo, ClsScacchieraDL Scacchiera, ClsPezzoDL PezzoDaMuovere)

@@ -58,6 +58,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         }
         #endregion
 
+        public static Color ColoreInserito = Color.Black;
 
         //Metodi del program
 
@@ -91,11 +92,14 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
             {
                 return "Soldato";
             }
-            else/*if(Pezzo is ClsPegasoDL)*/
+            else if (Pezzo is ClsPegasoDL)
             {
                 return "Pegaso";
             }
-            //Da aggiungere gli altri pezzi
+            else
+            {
+                return "Sconosciuto";
+            }
         }
 
         #region SALVATAGGIO_SU_DB
@@ -214,6 +218,26 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                 return true;
 
             
+        }
+        internal static void SalvaVittoria(ClsGiocatoreDL vincitore)
+        {
+            try
+            {
+                using (MySqlConnection dbConn = new MySqlConnection(StringaConn))
+                {
+                    dbConn.Open();
+                    if (GiocatoreEsiste(vincitore, dbConn))
+                    {
+                        int partiteVinte = GetPartiteVinte(vincitore, dbConn) + 1;
+                        string updateQuery = "UPDATE giocatore SET Partite_Vinte = @partiteVinte WHERE Nome = @nome";
+                        MySqlCommand cmd = new MySqlCommand(updateQuery, dbConn);
+                        cmd.Parameters.AddWithValue("@partiteVinte", partiteVinte);
+                        cmd.Parameters.AddWithValue("@nome", vincitore.Nome);
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch { }
         }
         #endregion
 

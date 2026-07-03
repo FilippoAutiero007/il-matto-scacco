@@ -1,0 +1,22 @@
+=== IL MATTO SCACCO - Versione Senza Classi ===
+=== Istruzioni per l'uso ===
+
+1. Estrarre tutti i file in una cartella a piacere
+2. Eseguire "Il_Matto_Scacco_Autiero_Boccoli.exe"
+3. REQUISITI: .NET Framework 4.6.1 o superiore
+
+MODALITA' DI GIOCO:
+- Classica: Scacchi tradizionali
+- Facilitata: Evidenzia le mosse possibili del pezzo selezionato
+- A Tempo: 30 secondi per mossa
+- Dinamica: Caselle con effetti speciali sul tabellone
+- Innovativa: Pezzi speciali (Pegaso, Soldato)
+
+PEZZI SPECIALI (modalita Innovativa):
+- Pegaso: Si muove a L (come il cavallo) - sostituisce 1 cavallo per colore
+- Soldato: Cattura in tutte le 8 caselle adiacenti - sostituisce 1 pedone per colore
+
+NOTA: La classifica salva i vincitori su "PartiteFatte.txt"
+      (creato automaticamente nella cartella del gioco)
+
+Buon divertimento!

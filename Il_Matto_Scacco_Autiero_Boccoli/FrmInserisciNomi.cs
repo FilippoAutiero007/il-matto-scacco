@@ -13,10 +13,8 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
 {
     public partial class FrmInserisciNomi : Form
     {
-        MySqlConnection dbConn;        // Connessione al DB
-        //MySqlDataAdapter dbDA;         // Ponte tra connection e dataset
-        //MySqlCommand dbSql;            // Istruzione SQL
-
+        MySqlConnection dbConn;
+        string _modalita;
         string NomeGiocatore1;
         string NomeGiocatore2;
 
@@ -24,6 +22,12 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         public FrmInserisciNomi()
         {
             InitializeComponent();
+            _modalita = "Classica";
+        }
+
+        public FrmInserisciNomi(string modalita) : this()
+        {
+            _modalita = modalita;
         }
 
         private void btsalva_Click(object sender, EventArgs e)
@@ -55,7 +59,7 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
                 {
                     dbConn.Close();
                 }
-                FrmSpazioDiGioco frmSpazioDiGioco = new FrmSpazioDiGioco(Partita);
+                FrmSpazioDiGioco frmSpazioDiGioco = new FrmSpazioDiGioco(Partita, _modalita);
                 frmSpazioDiGioco.ShowDialog();
             }
             else

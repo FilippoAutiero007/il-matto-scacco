@@ -18,7 +18,11 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         #endregion
 
         #region Proprieta
-        public bool MossaLungaDisponibile { get => _mossaLungaDisponibile; set => _mossaLungaDisponibile = value; }
+        public bool MossaLungaDisponibile
+        {
+            get { return _mossaLungaDisponibile; }
+            set { _mossaLungaDisponibile = value; }
+        }
 
         #endregion
     }

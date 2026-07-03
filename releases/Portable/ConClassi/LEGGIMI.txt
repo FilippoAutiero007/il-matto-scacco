@@ -1,0 +1,27 @@
+=== IL MATTO SCACCO - Versione Con Classi ===
+=== Istruzioni per l'uso ===
+
+1. Assicurarsi di avere MySQL Server in esecuzione su localhost
+   (utente: root, password: root, database: il_matto_scacco)
+2. Estrarre tutti i file in una cartella a piacere
+3. Eseguire "Il_Matto_Scacco_Autiero_Boccoli.exe"
+4. REQUISITI: .NET Framework 4.6.1 o superiore + MySQL Server
+
+MODALITA' DI GIOCO:
+- Classica: Scacchi tradizionali
+- Facilitata: Evidenzia le mosse possibili del pezzo selezionato
+- A Tempo: 30 secondi per mossa
+- Dinamica: Caselle con effetti speciali sul tabellone
+- Innovativa: Pezzi speciali (Pegaso, Soldato)
+
+PEZZI SPECIALI (modalita Innovativa):
+- Pegaso (ClsPegasoBL): Si muove a L (come il cavallo)
+- Soldato (ClsSoldatoBL): Cattura in tutte le 8 caselle adiacenti
+
+NOTA: La classifica richiede connessione al database MySQL locale.
+      Assicurarsi che il servizio MySQL sia attivo prima di giocare.
+      Il database "il_matto_scacco" deve essere creato con le tabelle:
+      - Giocatori (Id_Giocatore, Nome)
+      - Partite (Id_Partita, Giocatore1, Giocatore2, Vincitore, Data)
+
+Buon divertimento!

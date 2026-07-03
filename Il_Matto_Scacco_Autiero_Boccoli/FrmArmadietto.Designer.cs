@@ -63,6 +63,7 @@
             this.PbScachieraBlu.Size = new System.Drawing.Size(129, 129);
             this.PbScachieraBlu.TabIndex = 19;
             this.PbScachieraBlu.TabStop = false;
+            this.PbScachieraBlu.Click += new System.EventHandler(this.PbScachieraBlu_Click);
             // 
             // label3
             // 
@@ -85,6 +86,7 @@
             this.pbScacchieraDefault.Size = new System.Drawing.Size(129, 129);
             this.pbScacchieraDefault.TabIndex = 17;
             this.pbScacchieraDefault.TabStop = false;
+            this.pbScacchieraDefault.Click += new System.EventHandler(this.pbScacchieraDefault_Click);
             // 
             // label2
             // 
@@ -119,6 +121,7 @@
             this.pbScacchieraVerde.Size = new System.Drawing.Size(129, 129);
             this.pbScacchieraVerde.TabIndex = 14;
             this.pbScacchieraVerde.TabStop = false;
+            this.pbScacchieraVerde.Click += new System.EventHandler(this.pbScacchieraVerde_Click);
             // 
             // pbScacchieraRossa
             // 
@@ -129,6 +132,7 @@
             this.pbScacchieraRossa.Size = new System.Drawing.Size(129, 129);
             this.pbScacchieraRossa.TabIndex = 13;
             this.pbScacchieraRossa.TabStop = false;
+            this.pbScacchieraRossa.Click += new System.EventHandler(this.pbScacchieraRossa_Click);
             // 
             // FrmArmadietto
             // 

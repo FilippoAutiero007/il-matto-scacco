@@ -20,8 +20,16 @@ namespace Il_Matto_Scacco_Autiero_Boccoli
         #endregion
 
         #region PROPRIETA'
-        public bool InGioco { get => _inGioco; set => _inGioco = value; }
-        internal Program.eColore Colore { get => _colore; set => _colore = value; }
+        public bool InGioco
+        {
+            get { return _inGioco; }
+            set { _inGioco = value; }
+        }
+        internal Program.eColore Colore
+        {
+            get { return _colore; }
+            set { _colore = value; }
+        }
 
         #endregion
     }
